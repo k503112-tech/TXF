@@ -197,9 +197,18 @@ def call_gemini(
     from google.genai import types
     from PIL import Image
 
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip().strip('"').strip("'")
     if not api_key:
-        raise RuntimeError("Missing GEMINI_API_KEY environment variable.")
+        raise RuntimeError(
+            "Missing GEMINI_API_KEY secret. Please set a valid Gemini API key in "
+            "GitHub Repo Settings -> Secrets and variables -> Actions -> GEMINI_API_KEY."
+        )
+    if not api_key.isascii():
+        raise RuntimeError(
+            "Invalid GEMINI_API_KEY secret: contains non-ASCII characters (e.g. Chinese text or full-width symbols). "
+            "Please replace GEMINI_API_KEY in GitHub Repo Settings -> Secrets and variables -> Actions "
+            "with a pure ASCII key (typically starting with 'AIza...') from https://aistudio.google.com/apikey."
+        )
 
     client = genai.Client(api_key=api_key)
     contents: List[Any] = [prompt]

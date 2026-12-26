@@ -34,7 +34,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run Weekly Calibration Pipeline (All 5 Agents: Agent 1+2 -> Agent 3 -> Agent 4 -> Agent 5)
+      - name: "Run Weekly Calibration Pipeline (Agent 1+2 -> Agent 3 -> Agent 4 -> Agent 5)"
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}

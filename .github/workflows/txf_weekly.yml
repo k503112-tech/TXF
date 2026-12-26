@@ -1,0 +1,59 @@
+name: TXF SMC Weekly Calibration (Sat 06:00 UTC+8)
+
+on:
+  schedule:
+    # Saturday 06:00 Asia/Taipei (UTC+8) = Friday 22:00 UTC
+    - cron: '0 22 * * 5'
+  workflow_dispatch:
+    inputs:
+      dry_run_no_llm:
+        description: 'Run without Gemini API call (full backtest/charts only)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: txf-smc-pipeline
+  cancel-in-progress: false
+
+jobs:
+  weekly-calibration:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Weekly Calibration Pipeline (All 5 Agents: Agent 1+2 -> Agent 3 -> Agent 4 -> Agent 5)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+        run: |
+          if [ "${{ github.event.inputs.dry_run_no_llm }}" = "true" ]; then
+            python scripts/run_pipeline.py --mode weekly --dry-run-no-llm
+          else
+            python scripts/run_pipeline.py --mode weekly
+          fi
+
+      - name: Commit & push weekly calibration, backtest, and charts
+        run: |
+          git config user.name "txf-smc-bot"
+          git config user.email "txf-smc-bot@users.noreply.github.com"
+          git add data/ backtest/ charts/ reports/ README.md schedule_config.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            TODAY=$(TZ=Asia/Taipei date +%Y-%m-%d)
+            git commit -m "chore(weekly): TXF SMC 7Y calibration & SOP update ${TODAY} 06:00 UTC+8 [skip ci]"
+            git push
+          fi

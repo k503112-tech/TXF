@@ -1,0 +1,659 @@
+{
+  "generated_for": "Agent 4 (Live Signal & Risk Analysis) & Agent 5 (Devil's Advocate Judge)",
+  "as_of_completed_daily": "2026-12-24",
+  "as_of_completed_weekly": "2026-12-25",
+  "winning_sop_strategy": "S2_ICT_TurtleSoup_Sweep",
+  "runner_up_strategy": "S3_TTrades_WeeklyDaily_CISD",
+  "winning_sop_live_watch": {
+    "strategy": "S2_ICT_TurtleSoup_Sweep",
+    "runner_up_strategy": "S3_TTrades_WeeklyDaily_CISD",
+    "current_regime_bias": "BEARISH (W_bias = -1 -> SHORT SETUPS ONLY)",
+    "current_signal_completed_day": "NO_SETUP",
+    "next_valid_trigger": {
+      "direction": "SHORT_ONLY",
+      "pool_1_PWH": 40074.0,
+      "pool_2_20D_HIGH": 42587.0,
+      "min_sweep_pierce_above_PWH": 40166.7,
+      "max_sweep_pierce_above_PWH": 42856.1,
+      "reclaim_condition": "Daily bar spikes >= 40166.7 (<= 42856.1), closes strictly < 40074.0 with (H - C)/(H - L) >= 0.45 (Judge tightened >= 0.55 in Deep Discount).",
+      "entry_execution": "Short at next trading day (t+1) Open, checking gap & risk bounds.",
+      "stop_loss_rule": "SL = Sweep Bar High + 0.15 * ATR_14 (~+278.2 pts).",
+      "take_profit_rule": "TP = Entry - 2.0 * R (max hold 12 trading days)."
+    },
+    "atr_pct_regime": {
+      "atr14_pts": 1854.7,
+      "atr_pct_of_close": 4.84,
+      "historical_7y_percentile": 98.17,
+      "is_extreme_vol_ood": true
+    }
+  },
+  "weekly_structure_completed": {
+    "week_ending": "2026-12-25",
+    "week_ohlcv": {
+      "open": 38670.0,
+      "high": 40074.0,
+      "low": 37272.0,
+      "close": 38287.0,
+      "volume": 350228
+    },
+    "pwh_for_upcoming_week": 40074.0,
+    "pwl_for_upcoming_week": 37272.0,
+    "prior_week_ending": "2026-12-18",
+    "prior_week_pwh": 40111.0,
+    "prior_week_pwl": 34815.0,
+    "w_trend": -1,
+    "w_bias": -1,
+    "w_bias_label": "BEARISH",
+    "w_ema20": 41811.5,
+    "w_dealing_range_low": 33719.0,
+    "w_dealing_range_high": 50265.0,
+    "w_equilibrium_50pct": 41992.0,
+    "w_pos_completed_close": 0.2761,
+    "w_zone_label": "DISCOUNT (<=50%)",
+    "last_confirmed_w_swing_high": [
+      "2026-10-09",
+      50265.0,
+      false
+    ],
+    "last_confirmed_w_swing_low": [
+      "2026-11-27",
+      33719.0,
+      false
+    ],
+    "recent_weekly_bos_choch": [
+      {
+        "date": "2026-04-17",
+        "type": "W_BULL_BOS",
+        "level": 35879.0,
+        "close": 37078.0
+      },
+      {
+        "date": "2026-05-29",
+        "type": "W_BULL_BOS",
+        "level": 42554.0,
+        "close": 45315.0
+      },
+      {
+        "date": "2026-07-03",
+        "type": "W_BULL_BOS",
+        "level": 46994.0,
+        "close": 47000.0
+      },
+      {
+        "date": "2026-10-09",
+        "type": "W_BULL_BOS",
+        "level": 49240.0,
+        "close": 49357.0
+      },
+      {
+        "date": "2026-10-30",
+        "type": "W_BEAR_CHOCH",
+        "level": 45302.0,
+        "close": 45300.0
+      }
+    ],
+    "active_weekly_bull_fvgs": [
+      {
+        "date": "2026-01-30",
+        "bot": 31543.0,
+        "top": 31994.0,
+        "ce": 31768.5,
+        "active": true
+      },
+      {
+        "date": "2026-04-17",
+        "bot": 33880.0,
+        "top": 35225.0,
+        "ce": 34552.5,
+        "active": true
+      },
+      {
+        "date": "2026-04-24",
+        "bot": 35580.0,
+        "top": 37042.0,
+        "ce": 36311.0,
+        "active": true
+      }
+    ],
+    "active_weekly_bear_fvgs": [
+      {
+        "date": "2026-10-23",
+        "bot": 47555.0,
+        "top": 48671.0,
+        "ce": 48113.0,
+        "active": true
+      },
+      {
+        "date": "2026-11-06",
+        "bot": 45487.0,
+        "top": 46107.0,
+        "ce": 45797.0,
+        "active": true
+      }
+    ]
+  },
+  "daily_structure_completed": {
+    "date": "2026-12-24",
+    "latest_completed_bar": {
+      "date": "2026-12-24",
+      "open": 37450.0,
+      "high": 38471.0,
+      "low": 37272.0,
+      "close": 38287.0,
+      "volume": 82634,
+      "atr14": 1854.7,
+      "vol_sma20_prior": 110976.0,
+      "rvol": 0.74
+    },
+    "recent_5_daily_bars": [
+      {
+        "date": "2026-12-18",
+        "open": 38535.0,
+        "high": 40111.0,
+        "low": 38400.0,
+        "close": 38729.0,
+        "volume": 110730,
+        "atr14": 2008.6,
+        "vol_sma20_prior": 128162.0,
+        "rvol": 0.86
+      },
+      {
+        "date": "2026-12-21",
+        "open": 38670.0,
+        "high": 39965.0,
+        "low": 38651.0,
+        "close": 39892.0,
+        "volume": 88911,
+        "atr14": 1959.0,
+        "vol_sma20_prior": 124518.0,
+        "rvol": 0.71
+      },
+      {
+        "date": "2026-12-22",
+        "open": 39921.0,
+        "high": 40074.0,
+        "low": 38743.0,
+        "close": 38926.0,
+        "volume": 76057,
+        "atr14": 1914.1,
+        "vol_sma20_prior": 118687.0,
+        "rvol": 0.64
+      },
+      {
+        "date": "2026-12-23",
+        "open": 38867.0,
+        "high": 39094.0,
+        "low": 37305.0,
+        "close": 37364.0,
+        "volume": 102626,
+        "atr14": 1905.2,
+        "vol_sma20_prior": 116900.0,
+        "rvol": 0.88
+      },
+      {
+        "date": "2026-12-24",
+        "open": 37450.0,
+        "high": 38471.0,
+        "low": 37272.0,
+        "close": 38287.0,
+        "volume": 82634,
+        "atr14": 1854.7,
+        "vol_sma20_prior": 110976.0,
+        "rvol": 0.74
+      }
+    ],
+    "atr14": 1854.7,
+    "atr_pct_of_close": 4.84,
+    "atr_pct_7y_percentile": 98.17,
+    "vol_sma20_prior": 110976.0,
+    "rvol_latest": 0.74,
+    "rolling_20d_high_prior": 42587.0,
+    "rolling_20d_low_prior": 34815.0,
+    "rolling_20d_high_incl_latest": 42587.0,
+    "rolling_20d_low_incl_latest": 34815.0,
+    "daily_internal_trend": "BULLISH",
+    "recent_d_swing_highs_L3R3": [
+      {
+        "pivot_date": "2026-10-29",
+        "confirm_date": "2026-11-03",
+        "price": 47607.0
+      },
+      {
+        "pivot_date": "2026-11-12",
+        "confirm_date": "2026-11-17",
+        "price": 44911.0
+      },
+      {
+        "pivot_date": "2026-12-04",
+        "confirm_date": "2026-12-09",
+        "price": 42587.0
+      },
+      {
+        "pivot_date": "2026-12-18",
+        "confirm_date": "2026-12-23",
+        "price": 40111.0
+      }
+    ],
+    "recent_d_swing_lows_L3R3": [
+      {
+        "pivot_date": "2026-10-19",
+        "confirm_date": "2026-10-22",
+        "price": 46107.0
+      },
+      {
+        "pivot_date": "2026-11-06",
+        "confirm_date": "2026-11-11",
+        "price": 37694.0
+      },
+      {
+        "pivot_date": "2026-11-23",
+        "confirm_date": "2026-11-26",
+        "price": 33719.0
+      },
+      {
+        "pivot_date": "2026-12-16",
+        "confirm_date": "2026-12-21",
+        "price": 34815.0
+      }
+    ],
+    "recent_d_int_highs_L2R2": [
+      {
+        "pivot_date": "2026-11-25",
+        "confirm_date": "2026-11-27",
+        "price": 40900.0
+      },
+      {
+        "pivot_date": "2026-12-04",
+        "confirm_date": "2026-12-08",
+        "price": 42587.0
+      },
+      {
+        "pivot_date": "2026-12-10",
+        "confirm_date": "2026-12-14",
+        "price": 39736.0
+      },
+      {
+        "pivot_date": "2026-12-18",
+        "confirm_date": "2026-12-22",
+        "price": 40111.0
+      }
+    ],
+    "recent_d_int_lows_L2R2": [
+      {
+        "pivot_date": "2026-11-06",
+        "confirm_date": "2026-11-10",
+        "price": 37694.0
+      },
+      {
+        "pivot_date": "2026-11-23",
+        "confirm_date": "2026-11-25",
+        "price": 33719.0
+      },
+      {
+        "pivot_date": "2026-11-26",
+        "confirm_date": "2026-11-30",
+        "price": 35933.0
+      },
+      {
+        "pivot_date": "2026-12-16",
+        "confirm_date": "2026-12-18",
+        "price": 34815.0
+      }
+    ],
+    "recent_daily_bos_choch": [
+      {
+        "date": "2026-10-15",
+        "type": "D_BEAR_CHOCH",
+        "level": 47630.0,
+        "close": 46931.0
+      },
+      {
+        "date": "2026-10-27",
+        "type": "D_BEAR_BOS",
+        "level": 46107.0,
+        "close": 46106.0
+      },
+      {
+        "date": "2026-10-30",
+        "type": "D_BEAR_BOS",
+        "level": 45523.0,
+        "close": 45300.0
+      },
+      {
+        "date": "2026-11-20",
+        "type": "D_BEAR_BOS",
+        "level": 37694.0,
+        "close": 35800.0
+      },
+      {
+        "date": "2026-11-30",
+        "type": "D_BULL_CHOCH",
+        "level": 40900.0,
+        "close": 41250.0
+      },
+      {
+        "date": "2026-12-21",
+        "type": "D_BULL_BOS",
+        "level": 39736.0,
+        "close": 39892.0
+      }
+    ],
+    "active_bullish_order_blocks": [
+      {
+        "date": "2026-12-15",
+        "bos_date": "2026-12-21",
+        "idx": 1688,
+        "bot": 35966.0,
+        "top": 37719.0,
+        "mid": 36842.5,
+        "rvol_cluster": 1.0,
+        "mitigated_touch": true,
+        "active": true
+      }
+    ],
+    "active_bearish_order_blocks": [
+      {
+        "date": "2026-11-13",
+        "bos_date": "2026-11-20",
+        "idx": 1666,
+        "bot": 42371.0,
+        "top": 44824.0,
+        "mid": 43597.5,
+        "rvol_cluster": 1.77,
+        "mitigated_touch": true,
+        "active": true
+      }
+    ],
+    "active_bullish_fvgs": [
+      {
+        "date": "2026-01-06",
+        "idx": 1461,
+        "bot": 29500.0,
+        "top": 30183.0,
+        "ce": 29841.5,
+        "gap_atr": 1.49,
+        "impulse_rvol": 1.63,
+        "partially_filled": true,
+        "active": true
+      },
+      {
+        "date": "2026-01-19",
+        "idx": 1470,
+        "bot": 31057.0,
+        "top": 31208.0,
+        "ce": 31132.5,
+        "gap_atr": 0.33,
+        "impulse_rvol": 1.42,
+        "partially_filled": true,
+        "active": true
+      },
+      {
+        "date": "2026-04-09",
+        "idx": 1518,
+        "bot": 33377.0,
+        "top": 34745.0,
+        "ce": 34061.0,
+        "gap_atr": 1.15,
+        "impulse_rvol": 0.94,
+        "partially_filled": true,
+        "active": true
+      },
+      {
+        "date": "2026-04-15",
+        "idx": 1522,
+        "bot": 35748.0,
+        "top": 36357.0,
+        "ce": 36052.5,
+        "gap_atr": 0.56,
+        "impulse_rvol": 0.71,
+        "partially_filled": true,
+        "active": true
+      },
+      {
+        "date": "2026-12-18",
+        "idx": 1691,
+        "bot": 36899.0,
+        "top": 38400.0,
+        "ce": 37649.5,
+        "gap_atr": 0.75,
+        "impulse_rvol": 0.77,
+        "partially_filled": true,
+        "active": true
+      }
+    ],
+    "active_bearish_fvgs": [
+      {
+        "date": "2026-10-12",
+        "idx": 1644,
+        "bot": 49594.0,
+        "top": 49842.0,
+        "ce": 49718.0,
+        "gap_atr": 0.28,
+        "impulse_rvol": 0.91,
+        "partially_filled": false,
+        "active": true
+      },
+      {
+        "date": "2026-10-16",
+        "idx": 1648,
+        "bot": 47634.0,
+        "top": 48357.0,
+        "ce": 47995.5,
+        "gap_atr": 0.72,
+        "impulse_rvol": 1.73,
+        "partially_filled": false,
+        "active": true
+      },
+      {
+        "date": "2026-11-02",
+        "idx": 1657,
+        "bot": 45420.0,
+        "top": 46310.0,
+        "ce": 45865.0,
+        "gap_atr": 0.77,
+        "impulse_rvol": 1.32,
+        "partially_filled": true,
+        "active": true
+      },
+      {
+        "date": "2026-11-17",
+        "idx": 1668,
+        "bot": 41828.0,
+        "top": 42371.0,
+        "ce": 42099.5,
+        "gap_atr": 0.27,
+        "impulse_rvol": 1.77,
+        "partially_filled": true,
+        "active": true
+      },
+      {
+        "date": "2026-12-08",
+        "idx": 1683,
+        "bot": 39391.0,
+        "top": 40608.0,
+        "ce": 39999.5,
+        "gap_atr": 0.55,
+        "impulse_rvol": 0.88,
+        "partially_filled": true,
+        "active": true
+      }
+    ],
+    "recent_liquidity_sweeps_30d": [
+      {
+        "date": "2026-11-18",
+        "type": "SSL_SWEEP_PWL",
+        "level": 39129.0,
+        "wick_low": 39010.0,
+        "close": 40025.0,
+        "rvol": 0.63
+      },
+      {
+        "date": "2026-11-23",
+        "type": "SSL_SWEEP_PWL",
+        "level": 35563.0,
+        "wick_low": 33719.0,
+        "close": 36659.0,
+        "rvol": 1.45
+      },
+      {
+        "date": "2026-11-23",
+        "type": "SSL_SWEEP_20D_LOW",
+        "level": 35563.0,
+        "wick_low": 33719.0,
+        "close": 36659.0,
+        "rvol": 1.45
+      },
+      {
+        "date": "2026-12-08",
+        "type": "SSL_SWEEP_PWL",
+        "level": 38465.0,
+        "wick_low": 38326.0,
+        "close": 39043.0,
+        "rvol": 0.68
+      },
+      {
+        "date": "2026-12-09",
+        "type": "SSL_SWEEP_PWL",
+        "level": 38465.0,
+        "wick_low": 38281.0,
+        "close": 38624.0,
+        "rvol": 0.64
+      },
+      {
+        "date": "2026-12-14",
+        "type": "SSL_SWEEP_PWL",
+        "level": 36480.0,
+        "wick_low": 36180.0,
+        "close": 37104.0,
+        "rvol": 1.16
+      }
+    ],
+    "cisd_status": {
+      "as_of_date": "2026-12-24",
+      "weekly_bias_alignment": "BEARISH (W_bias = -1 since 2026-10-30 W_BEAR_CHOCH; SOP permits SHORTS only until Weekly flips)",
+      "upcoming_liquidity_pools": {
+        "PWH": 40074.0,
+        "PWL": 37272.0,
+        "20D_HIGH": 42587.0,
+        "20D_LOW": 34815.0,
+        "latest_D_SWING_HIGH": {
+          "pivot_date": "2026-12-18",
+          "confirm_date": "2026-12-23",
+          "price": 40111.0
+        },
+        "latest_D_SWING_LOW": {
+          "pivot_date": "2026-12-16",
+          "confirm_date": "2026-12-21",
+          "price": 34815.0
+        }
+      },
+      "recent_30d_sweeps_count": 6
+    }
+  },
+  "live_partial_session": {
+    "date": "2026-12-28",
+    "status": "INCOMPLETE_LIVE_NIGHT_SESSION_EXCLUDED_FROM_BACKTEST",
+    "reason": "Live/after-hours cnyes session (2026-12-28) is strictly newer than last settled TAIFEX full day (2026-12-24); volume=19,442 vs 20D SMA 110,976.",
+    "ohlcv": {
+      "open": 38190.0,
+      "high": 38746.0,
+      "low": 37901.0,
+      "close": 37988.0,
+      "volume": 19442
+    },
+    "vs_completed_week": {
+      "completed_week_ending": "2026-12-25",
+      "pwh": 40074.0,
+      "pwl": 37272.0,
+      "weekly_eq": 41992.0,
+      "w_pos_live_close": 0.258,
+      "swept_pwh": false,
+      "swept_pwl": false,
+      "inside_prior_week_range": true
+    },
+    "rvol_warning": "DO NOT evaluate volume/RVOL or close-confirmed signals on 2026-12-28 until the full day session closes at 13:45 UTC+8."
+  },
+  "strategy_signals_status": {
+    "S1_MTF_VolOB_FVG": {
+      "is_winning_sop": false,
+      "is_runner_up": false,
+      "status_as_of_completed_day": "NO_SETUP",
+      "active_or_pending_detail": "No active position or pending trigger as of 2026-12-24 close.",
+      "most_recent_signal_diagnostic": {
+        "date": "2026-11-20",
+        "dir": "SHORT",
+        "ob_date": "2026-11-13",
+        "ob_range": [
+          42371.0,
+          44824.0
+        ],
+        "limit": 42371.0,
+        "sl": 45367.4
+      }
+    },
+    "S2_ICT_TurtleSoup_Sweep": {
+      "is_winning_sop": true,
+      "is_runner_up": false,
+      "status_as_of_completed_day": "NO_SETUP",
+      "active_or_pending_detail": "No active position or pending trigger as of 2026-12-24 close.",
+      "most_recent_signal_diagnostic": {
+        "date": "2026-10-19",
+        "dir": "LONG",
+        "pool": "PWL",
+        "swept_lvl": 46456.0,
+        "rvol": 2.0,
+        "sl": 45953.7
+      }
+    },
+    "S3_TTrades_WeeklyDaily_CISD": {
+      "is_winning_sop": false,
+      "is_runner_up": true,
+      "status_as_of_completed_day": "NO_SETUP",
+      "active_or_pending_detail": "No active position or pending trigger as of 2026-12-24 close.",
+      "most_recent_signal_diagnostic": {
+        "date": "2026-11-02",
+        "dir": "SHORT",
+        "cisd_lvl": 46080.0,
+        "p_prot": 47607.0,
+        "rvol": 1.15,
+        "sl": 47780.3
+      }
+    },
+    "S4_ICT_Unicorn_BreakerFVG": {
+      "is_winning_sop": false,
+      "is_runner_up": false,
+      "status_as_of_completed_day": "NO_SETUP",
+      "active_or_pending_detail": "No active position or pending trigger as of 2026-12-24 close.",
+      "most_recent_signal_diagnostic": {
+        "date": "2026-09-21",
+        "dir": "LONG",
+        "bb": [
+          46561.0,
+          47592.0
+        ],
+        "fvg": [
+          46093.0,
+          46538.0
+        ],
+        "limit": 47592.0,
+        "sl": 45833.8
+      }
+    },
+    "S5_MTF_OTE_IFVG": {
+      "is_winning_sop": false,
+      "is_runner_up": false,
+      "status_as_of_completed_day": "NO_SETUP",
+      "active_or_pending_detail": "No active position or pending trigger as of 2026-12-24 close.",
+      "most_recent_signal_diagnostic": {
+        "date": "2026-11-16",
+        "dir": "SHORT",
+        "trigger": "REJ",
+        "ote_band": [
+          43788.1,
+          45444.7
+        ],
+        "sl": 45841.6
+      }
+    }
+  }
+}

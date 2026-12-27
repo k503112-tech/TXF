@@ -37,7 +37,7 @@ jobs:
       - name: "Run Weekly Calibration Pipeline (Agent 1+2 -> Agent 3 -> Agent 4 -> Agent 5)"
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
         run: |
           if [ "${{ github.event.inputs.dry_run_no_llm }}" = "true" ]; then
             python scripts/run_pipeline.py --mode weekly --dry-run-no-llm

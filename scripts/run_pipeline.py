@@ -220,12 +220,47 @@ def call_gemini(
     if enable_search:
         config_kwargs["tools"] = [{"google_search": {}}]
 
-    response = client.models.generate_content(
-        model=model_name,
-        contents=contents,
-        config=types.GenerateContentConfig(**config_kwargs),
-    )
-    return (response.text or "").strip()
+    candidates = []
+    for m in [model_name, "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.0-flash", "gemini-2.5-flash"]:
+        if m and m not in candidates:
+            candidates.append(m)
+
+    last_err: Exception | None = None
+    for cand in candidates:
+        try:
+            print(f"  -> Calling Gemini model: {cand} (search={enable_search})")
+            response = client.models.generate_content(
+                model=cand,
+                contents=contents,
+                config=types.GenerateContentConfig(**config_kwargs),
+            )
+            return (response.text or "").strip()
+        except Exception as exc:
+            err_s = str(exc)
+            last_err = exc
+            if "404" in err_s or "NOT_FOUND" in err_s or "no longer available" in err_s:
+                print(f"  [!] Model {cand} unavailable ({err_s[:160]}), trying next fallback...")
+                continue
+            raise
+
+    # Last-resort dynamic discovery via models.list() if all hardcoded candidates returned 404
+    try:
+        for mdl in client.models.list():
+            mname = getattr(mdl, "name", "") or ""
+            short = mname.replace("models/", "")
+            actions = getattr(mdl, "supported_actions", None) or []
+            if "gemini" in short.lower() and "flash" in short.lower() and ("generateContent" in actions or not actions):
+                print(f"  -> Trying discovered Gemini model: {short}")
+                response = client.models.generate_content(
+                    model=short,
+                    contents=contents,
+                    config=types.GenerateContentConfig(**config_kwargs),
+                )
+                return (response.text or "").strip()
+    except Exception:
+        pass
+
+    raise RuntimeError(f"All Gemini model candidates failed. Last error: {last_err}")
 
 
 def run_agent2_llm(model_name: str) -> None:
@@ -483,7 +518,7 @@ def publish_reports_and_readme(mode: str, dry_run: bool) -> None:
 2. 新增 Secret：
    - Name: `GEMINI_API_KEY`
    - Value: 你的 Google AI Studio Gemini API Key（可於 [aistudio.google.com](https://aistudio.google.com/apikey) 申請）
-3. （選填）可在 **Variables** 新增 `GEMINI_MODEL`（預設為 `gemini-2.5-flash`，想用更強推理模型可設 `gemini-2.5-pro`）。
+3. （選填）可在 **Variables** 新增 `GEMINI_MODEL`（預設為 `gemini-3.5-flash-lite`，若遇停用亦會自動容錯切換可用模型）。
 4. 前往 **Actions** 分頁啟用 Workflows，即可於 **每週一～週五 06:00** 與 **每週六 06:00（台灣時間）** 自動執行並更新本頁！也可隨時點擊 **Run workflow** 手動觸發測試。
 
 ---
@@ -498,8 +533,8 @@ def main() -> None:
     parser.add_argument("--mode", choices=["daily", "weekly"], default="daily")
     parser.add_argument(
         "--model",
-        default=os.environ.get("GEMINI_MODEL", "gemini-2.5-flash"),
-        help="Gemini model for Agent 2/4/5 (default: env GEMINI_MODEL or gemini-2.5-flash).",
+        default=os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite"),
+        help="Gemini model for Agent 2/4/5 (default: env GEMINI_MODEL or gemini-3.5-flash-lite).",
     )
     parser.add_argument(
         "--dry-run-no-llm",

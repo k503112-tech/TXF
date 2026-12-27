@@ -1,7 +1,7 @@
 {
   "instrument": "TXF (Taiwan Index Futures, 台指期近一, Front-Month Continuous Full-Session 夜盤+日盤)",
-  "generated_at_utc": "2026-12-27T13:32:22Z",
-  "generated_at_taipei": "2026-12-27 21:32:20 UTC+8",
+  "generated_at_utc": "2026-12-27T14:30:00Z",
+  "generated_at_taipei": "2026-12-27 22:29:58 UTC+8",
   "data_sources": {
     "primary_historical": {
       "provider": "FinMind API (Official TAIFEX TaiwanFuturesDaily, data_id=TX)",

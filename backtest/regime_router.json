@@ -1,0 +1,34 @@
+{
+  "generated_at_taipei": "2026-12-27 22:30:06 UTC+8",
+  "as_of_completed_daily": "2026-12-24",
+  "as_of_completed_weekly": "2026-12-25",
+  "inputs": {
+    "w_bias": -1,
+    "atr_pct_of_close": 4.84,
+    "atr_pct_7y_percentile": 98.17,
+    "w_pos_completed_close": 0.2761,
+    "kaufman_er_20": 0.063
+  },
+  "routing": {
+    "regime_id": "R4_BEAR_DEFENSIVE_OOD",
+    "regime_name": "週空頭＋極端高波動／深折價（最高警戒防守態）",
+    "dimensions": {
+      "trend": "週空頭 (BEAR)",
+      "volatility_code": "EXTREME_OOD_VOL",
+      "volatility_label": "極端高波動 OOD (4.84%, 第 98.2 百分位)",
+      "zone_code": "DEEP_DISCOUNT",
+      "zone_label": "深度折價區 (W_pos=0.276)",
+      "efficiency_code": "CHOP_BOX",
+      "efficiency_label": "箱型震盪 (ER_20=0.063 < 0.25)"
+    },
+    "recommended_primary_strategy": "Daily S3 (多日 CISD) 優先 ＞ 嚴格空間鎖定之 Daily S2（4H 僅觀察）",
+    "strategy_weights_r": {
+      "daily_s2_r": 0.25,
+      "daily_s3_r": 0.5,
+      "m1_4h_r": 0.0
+    },
+    "weight_summary_badge": "S3 CISD [0.50R] ｜ S2 TurtleSoup [0.25R] ｜ M1_4H [0.00R 僅觀察]",
+    "max_single_trade_risk_pct": "≤ 0.50%（保守 0.25%）",
+    "empirical_rationale": "2022 熊市與 2026 高波動年 S3 (-0.84R / +4.17R) 皆大幅擊敗 S2 (-2.94R / -3.00R)；且 S2 於深折價區放空歷史淨虧 (-0.08R)、M1_4H 全期空單淨虧 (-0.45R)、ATR% ≥ 4.0% 屬 100% 樣本外極端波動。強制降倉至 ≤ 0.50%，優先等待反彈至溢價區並由 S3 多日實體 CISD 確認，4H 僅作結構微調觀察不單獨空。"
+  }
+}

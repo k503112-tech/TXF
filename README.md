@@ -1,10 +1,23 @@
 # 台指期（TXF）5-Agent SMC 自動化分析儀表板
 
 > **自動排程（台灣時間 UTC+8）**
-> - **週一～週五 06:00**：Daily Mode（`Agent 1 [日/週/4H] → Agent 4 → Agent 5`，沿用本週鎖定 SOP）
-> - **每週六 06:00**：Weekly Calibration Mode（`Agent 1 + Agent 2 [@LunTrading & @InnerCircleTrader] → Agent 3 7年回測 → Agent 4 → Agent 5`）
+> - **週一～週五 06:00**：Daily Mode（`Agent 1 [日/週/4H] → Regime Router → Agent 4 → Agent 5`，沿用本週鎖定 SOP）
+> - **每週六 06:00**：Weekly Calibration Mode（`Agent 1 + Agent 2 [@LunTrading & @InnerCircleTrader] → Agent 3 7年回測 → Regime Router → Agent 4 → Agent 5`）
 
-## 最新裁判摘要（更新於 `2026-12-27 21:32 UTC+8`）
+## 🧭 今日盤勢狀態路由器（Regime Router）
+
+| 維度 / 路由決策 | 今日即時判定 |
+|---|---|
+| **今日盤勢分類** | **`R4_BEAR_DEFENSIVE_OOD`** — **週空頭＋極端高波動／深折價（最高警戒防守態）** |
+| **四維體檢指標** | 方向：`週空頭 (BEAR)` ｜ 波動：`極端高波動 OOD (4.84%, 第 98.2 百分位)` ｜ 位階：`深度折價區 (W_pos=0.276)` ｜ 效率：`箱型震盪 (ER_20=0.063 < 0.25)` |
+| **今日期望值首選策略** | **Daily S3 (多日 CISD) 優先 ＞ 嚴格空間鎖定之 Daily S2（4H 僅觀察）** |
+| **建議策略權重配比** | `S3 CISD [0.50R] ｜ S2 TurtleSoup [0.25R] ｜ M1_4H [0.00R 僅觀察]` |
+| **單筆總風險上限** | **`≤ 0.50%（保守 0.25%）`** |
+| **7 年量化路由依據** | 2022 熊市與 2026 高波動年 S3 (-0.84R / +4.17R) 皆大幅擊敗 S2 (-2.94R / -3.00R)；且 S2 於深折價區放空歷史淨虧 (-0.08R)、M1_4H 全期空單淨虧 (-0.45R)、ATR% ≥ 4.0% 屬 100% 樣本外極端波動。強制降倉至 ≤ 0.50%，優先等待反彈至溢價區並由 S3 多日實體 CISD 確認，4H 僅作結構微調觀察不單獨空。 |
+
+---
+
+## 最新裁判摘要（更新於 `2026-12-27 22:30 UTC+8`）
 
 | 項目 | 數值 / 結論 |
 |---|---|

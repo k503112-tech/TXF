@@ -1,5 +1,5 @@
 {
-  "generated_at_taipei": "2026-12-27 21:32:26 UTC+8",
+  "generated_at_taipei": "2026-12-27 22:30:05 UTC+8",
   "sleeve_name": "M1_4H_RefinedSweep (3.0R TP, Strict Weekly Bias ON)",
   "sleeve_role": "OPTIONAL_SECONDARY_SLEEVE_MAX_0.25R (Never replaces Primary Daily S2+S3)",
   "weekly_bias_gate": {
@@ -196,9 +196,9 @@
   "empirical_7y_benchmark": {
     "n_trades": 379,
     "base_total_net_r": 38.72,
-    "base_pf": 1.16,
+    "base_pf": 1.156,
     "stress_total_net_r": 26.34,
-    "stress_pf": 1.1,
+    "stress_pf": 1.103,
     "avg_risk_pts": 213.8,
     "max_dd_r": 23.24,
     "longs_net_r": 39.17,

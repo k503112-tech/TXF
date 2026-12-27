@@ -221,8 +221,8 @@ def main() -> None:
     if mtf_res_path.exists():
         try:
             mtf_res = json.loads(mtf_res_path.read_text(encoding="utf-8"))
-            m1_full = mtf_res.get("mtf_runs", {}).get("M1_4H_TP3.0_W_ON", {}).get("base", {}).get("Full", {})
-            m1_stress = mtf_res.get("mtf_runs", {}).get("M1_4H_TP3.0_W_ON", {}).get("stress", {}).get("Full", {})
+            m1_full = mtf_res.get("mtf_strategies", {}).get("M1_4H_TP3.0_W_ON", {}).get("base_cost", {}).get("Full", {})
+            m1_stress = mtf_res.get("mtf_strategies", {}).get("M1_4H_TP3.0_W_ON", {}).get("stress_cost", {}).get("Full", {})
             if m1_full:
                 emp_stats["n_trades"] = m1_full.get("n_trades", emp_stats["n_trades"])
                 emp_stats["base_total_net_r"] = m1_full.get("total_net_r", emp_stats["base_total_net_r"])

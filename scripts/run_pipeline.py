@@ -266,13 +266,21 @@ def call_gemini(
 def run_agent2_llm(model_name: str) -> None:
     print("\n>>> [Agent 2] Running weekly SMC web research via Gemini + Google Search...")
     now_tw = datetime.datetime.now(TZ_TAIPEI).strftime("%Y-%m-%d")
-    prompt = f"""你是 5-Agent 台指期（TXF，日K＋週K＋成交量）交易研究系統中的 **Agent 2（SMC 情報與策略提煉官）**。
+    prompt = f"""你是 5-Agent 台指期（TXF，週K＋日K＋4H 輔助＋成交量）交易研究系統中的 **Agent 2（SMC 情報與策略提煉官）**。
 今天是 {now_tw}（週六每週例行校準）。
-請使用 Google 搜尋最新的 Smart Money Concepts (SMC) 交易者文章、TradingView 策略與 YouTube 文字整理（如 ICT、TTrades CISD、LuxAlgo SMC、Arjo/Flux Charts IFVG、量價共振），以繁體中文更新本週 SMC 情報摘要：
-1. 列出本次檢索到的最新／高評價參考來源與重點觀念。
-2. 檢視我們現行 5 套量化策略（S1 MTF_VolOB_FVG、S2 ICT_TurtleSoup_Sweep、S3 TTrades_WeeklyDaily_CISD、S4 ICT_Unicorn_BreakerFVG、S5 MTF_OTE_IFVG）是否有值得納入下期測試的新濾網或改良點（僅限無未來函數、適用於台指期日K/週K＋成交量的機械化規則）。
-3. 提醒實務限制（如無字幕影片以文字整理與公開策略為主）。
-請輸出結構清晰的 Markdown 報告。"""
+請使用 Google 搜尋以下固定追蹤來源與最新 SMC 交易資源，以繁體中文更新本週 SMC 情報摘要：
+- **固定追蹤頻道 1**：`https://www.youtube.com/@LunTrading`（交易倫-AT：高週期動能回流、4H/1H OB/FVG 關鍵區、假突破掃流動性、濾除震盪中段）
+- **固定追蹤頻道 2**：`https://www.youtube.com/@InnerCircleTrader`（ICT：週／日／4H 結構掃蕩、CISD、Turtle Soup、Market Maker Model、高週期 PD Array）
+- **其他補充來源**：TTrades CISD、LuxAlgo SMC、TradingView 高評分 SMC 量化規則
+
+重要 7 年台指期實證護欄（不可違反）：
+- 我們已用 7 年 128,157 根真實台指期資料證明：**15m 與 1H 在滑價壓力下全數虧損**，且 **FVG 限價回踩（ICT 2022）在台指期存在嚴重逆向選擇**；只有 **日 K（`S2` / `S3`）** 與 **4H 掃流動性＋CISD（`M1_4H`, 3.0R）** 通過 IS/OOS 與滑價壓力測試。
+- 因此本次研究請**聚焦在「週 K / 日 K / 4H 高週期匯流」與「收盤確認型進場（掃盤收回 / CISD）」**，不要再提議 15m/1H 自動化進場或深回踩 FVG 限價單！
+
+請輸出結構清晰的 Markdown 報告：
+1. 本週檢索到的 `@LunTrading`、`@InnerCircleTrader` 與其他 SMC 參考重點。
+2. 對現行主力 SOP（日 K `S2` / `S3`）與 `4H` 輔助模組（`M1_4H`, `≤0.25R`）有無可量化的無未來函數改良點（尤其如何改善空方表現）。
+3. 實務限制提醒（無公開字幕之影片以文字整理與公開策略為主）。"""
     text = call_gemini(prompt, model_name=model_name, enable_search=True)
     if text:
         (REPORTS_DIR / "agent2_smc_research.md").write_text(text + "\n", encoding="utf-8")
@@ -280,40 +288,49 @@ def run_agent2_llm(model_name: str) -> None:
 
 
 def run_agent4_llm(model_name: str) -> str:
-    print("\n>>> [Agent 4] Running multimodal Chart Practical SMC Analyst...")
+    print("\n>>> [Agent 4] Running multimodal Chart Practical SMC Analyst (Daily + Weekly + 4H)...")
     sop_md = (REPORTS_DIR / "agent3_backtest_report.md").read_text(encoding="utf-8")
     sig_json = (BACKTEST_DIR / "current_market_signals.json").read_text(encoding="utf-8")
+    h4_json = (BACKTEST_DIR / "current_4h_signals.json").read_text(encoding="utf-8") if (BACKTEST_DIR / "current_4h_signals.json").exists() else "{}"
     data_sum = (DATA_DIR / "data_summary.json").read_text(encoding="utf-8")
 
-    prompt = f"""你是 5-Agent 台指期（TXF，日K＋週K＋成交量）交易研究系統中的 **Agent 4（看圖實戰分析師）**。
-請同時檢視附上的兩張官方校正 K 線圖（第一張為日 K 圖 `txf_daily.png`，第二張為週 K 圖 `txf_weekly.png`，紅漲綠跌，若最後一根有藍色框代表剛收盤之未完成夜盤）與下方數據，嚴格套用本週鎖定的 Agent 3 勝出 SOP，以繁體中文產出完整實戰分析：
+    prompt = f"""你是 5-Agent 台指期（TXF，週K＋日K主力＋4H 輔助）交易研究系統中的 **Agent 4（看圖實戰分析師）**。
+請同時檢視附上的**三張官方校正 K 線圖**（第一張：日 K `txf_daily.png`；第二張：週 K `txf_weekly.png`；第三張：4 小時 K `txf_4h.png`，紅漲綠跌，若日/週最後一根有藍色框代表剛收盤之未完成夜盤）與下方數據，嚴格套用本週鎖定的 Agent 3 主力 SOP 與 4H 輔助模組，以繁體中文產出完整實戰分析：
 
-1. **視覺看圖＋數據雙重核對**：說明日 K 與週 K 結構、量價配合、Stoch/MACD 動能，並明確區分「最後完整全日盤」與「剛收盤之 05:00 夜盤參考價（不可誤判為全日量縮或觸發收盤訊號）」。
-2. **勝出 SOP 逐條檢核**：嚴格檢核主 SOP（`S2_ICT_TurtleSoup_Sweep`）與次確認（`S3_TTrades_WeeklyDaily_CISD`），明確判定此刻為「有訊號」或「空手觀望（NO_ACTIVE_SETUP）」。
-3. **關鍵 SMC 結構價位地圖**：週線區間、50% EQ、折溢價位置、`W_EMA20`、`PWH/PWL`、上方供給／流動性（BSL/OB/FVG）、下方需求／流動性（SSL/OB/FVG）。
-4. **今日（08:45 開盤／13:45 收盤）與本週具體作戰劇本（劇本 A 主劇本／劇本 B 破位應對／劇本 C 翻轉條件）**：給出精確觸發條件、進場時機、SL 公式、2.0R TP、最大持倉日與失效條件。
+1. **三週期視覺看圖＋數據雙重核對（週 K → 日 K → 4H）**：說明三週期結構、量價配合、Stoch/MACD 動能，並明確區分「最後完整全日盤」與「剛收盤之 05:00 夜盤參考價（不可誤判為全日量縮或觸發日線收盤訊號）」。
+2. **主力 SOP（日 K `S2` / `S3`）與 4H 輔助模組（`M1_4H 3.0R`, 上限 `0.25R`）逐條檢核**：
+   - 明確判定日 K 主力與 4H 輔助此刻是否觸發訊號或「空手觀望」。
+   - **4H 空方警示**：7 年回測證明 `M1_4H` 多單 `+39.17R` 但空單 `-0.45R`；若目前 `W_bias = -1`（週線空頭），4H 僅用於精準觀測上方掃蕩與假突破，不得單獨對 4H 空單配置實盤倉位。
+3. **關鍵 SMC 結構價位地圖**：週線區間、50% EQ、折溢價位置、`W_EMA20`、`PWH/PWL`、日線與 4H 關鍵供給／需求（BSL/SSL/OB/FVG）。
+4. **今日（08:45 開盤／13:45 收盤）與本週具體作戰劇本（劇本 A 主劇本／劇本 B 破位應對／劇本 C 翻轉條件）**：給出精確觸發條件、進場時機、SL 公式、2.0R（日K）或 3.0R（4H輔助）TP 與失效條件。
 5. **主動條列待 Agent 5（魔鬼代言人／裁判）重點審查的風險盲點**。
 
 ---
-### 本週鎖定 SOP（Agent 3）
+### 本週鎖定主力 SOP（Agent 3）
 {sop_md}
 
 ---
-### 最新程式結構訊號（current_market_signals.json）
+### 最新日／週程式結構訊號（current_market_signals.json）
 ```json
 {sig_json}
 ```
 
 ---
+### 最新 4H 輔助模組結構與 M1_4H 訊號（current_4h_signals.json）
+```json
+{h4_json}
+```
+
+---
 ### 行情資料摘要（data_summary.json，最新 10 日／8 週）
 ```json
-{data_sum[:6000]}
+{data_sum[:5000]}
 ```
 """
     text = call_gemini(
         prompt,
         model_name=model_name,
-        image_paths=[CHARTS_DIR / "txf_daily.png", CHARTS_DIR / "txf_weekly.png"],
+        image_paths=[CHARTS_DIR / "txf_daily.png", CHARTS_DIR / "txf_weekly.png", CHARTS_DIR / "txf_4h.png"],
     )
     (REPORTS_DIR / "agent4_chart_analysis.md").write_text(text + "\n", encoding="utf-8")
     print("Updated reports/agent4_chart_analysis.md")
@@ -321,21 +338,24 @@ def run_agent4_llm(model_name: str) -> str:
 
 
 def run_agent5_llm(model_name: str, agent4_md: str) -> str:
-    print("\n>>> [Agent 5] Running adversarial Devil's Advocate & Judge...")
+    print("\n>>> [Agent 5] Running adversarial Devil's Advocate & Judge (Daily + Weekly + 4H)...")
     sop_md = (REPORTS_DIR / "agent3_backtest_report.md").read_text(encoding="utf-8")
     sig_json = (BACKTEST_DIR / "current_market_signals.json").read_text(encoding="utf-8")
+    h4_json = (BACKTEST_DIR / "current_4h_signals.json").read_text(encoding="utf-8") if (BACKTEST_DIR / "current_4h_signals.json").exists() else "{}"
     forensic_json = (BACKTEST_DIR / "forensic_audit_stats.json").read_text(encoding="utf-8")
 
-    prompt = f"""你是 5-Agent 台指期（TXF，日K＋週K＋成交量）交易研究系統中的 **Agent 5（魔鬼代言人／風險審查裁判 Judge）**。
-你的職責是獨立、嚴格、客觀地審查 Agent 4 的報告與附上之兩張 K 線圖（日 K 與週 K），**絕不當橡皮圖章**！
+    prompt = f"""你是 5-Agent 台指期（TXF，週K＋日K主力＋4H 輔助）交易研究系統中的 **Agent 5（魔鬼代言人／風險審查裁判 Judge）**。
+你的職責是獨立、嚴格、客觀地審查 Agent 4 的報告與附上之**三張 K 線圖（日 K、週 K、4H K）**，**絕不當橡皮圖章**！
 
 請務必在報告最頂端用以下固定格式標示頭條裁決（方便系統自動解析）：
 `VERDICT: 觀望`（或 `VERDICT: 做多` / `VERDICT: 做空`）
 `CONFIDENCE: XX%`
 
 接著以繁體中文輸出完整裁判報告：
-1. **圖表與數據真實性核對**：獨立驗證 Agent 4 引用的核心價位、趨勢、量能與夜盤標註，指出任何偏誤、遺漏或自相矛盾之處。
-2. **量化回測深層風險審計**：依據 `forensic_audit_stats.json`，嚴格檢視目前順勢方向（多單或空單）的歷史樣本數、勝率、t 檢定顯著性、折溢價位置，以及當前 `ATR%` 百分位是否進入樣本外極端波動（OOD `≥ 4.0%`）。
+1. **三週期圖表與數據真實性核對**：獨立驗證 Agent 4 引用的日/週/4H 核心價位、趨勢、量能與夜盤標註，指出任何偏誤、遺漏或自相矛盾之處。
+2. **量化回測深層風險審計（含 4H 輔助模組審查）**：
+   - 依據 `forensic_audit_stats.json` 與 `current_4h_signals.json`，嚴格檢視目前順勢方向（多/空）的歷史樣本數、勝率、t 檢定顯著性、折溢價位置，以及當前 `ATR%` 是否進入樣本外極端波動（OOD `≥ 4.0%`）。
+   - **4H 輔助模組硬規則**：主力永遠是日 K `S2+S3`；`M1_4H (3.0R)` 上限僅 **`0.25R`**，且 7 年空單淨虧 `-0.45R`（多單 `+39.17R`），若目前 `W_bias = -1` 須明確駁回獨立 4H 空單配置（僅保留 4H 圖作結構微調觀察）。
 3. **魔鬼代言人雙邊詰問 & R:R 空間精算**：雙邊攻擊多方與空方盲點，並精算主劇本的 `2.0R` 停利是否會撞上高時間週期 FVG／OB 強支撐或強壓力牆（給出精確最大允許 `1R` 公式）。
 4. **最終裁決與修正規範**：明確分列 **✅ 核准（Approved）**、**🔧 加嚴修正（Modified/Tightened，如風險上限砍半、保本規則、熔斷門檻）**、**❌ 駁回（Rejected）**。
 5. **今日 08:45 開盤與 13:45 收盤行動檢核表**（3–5 條可直接執行的條件）。
@@ -345,13 +365,19 @@ def run_agent5_llm(model_name: str, agent4_md: str) -> str:
 {agent4_md}
 
 ---
-### 本週鎖定 SOP（Agent 3）
+### 本週鎖定主力 SOP（Agent 3）
 {sop_md}
 
 ---
-### 程式結構訊號（current_market_signals.json）
+### 日／週程式結構訊號（current_market_signals.json）
 ```json
 {sig_json}
+```
+
+---
+### 4H 輔助模組結構與訊號（current_4h_signals.json）
+```json
+{h4_json}
 ```
 
 ---
@@ -363,7 +389,7 @@ def run_agent5_llm(model_name: str, agent4_md: str) -> str:
     text = call_gemini(
         prompt,
         model_name=model_name,
-        image_paths=[CHARTS_DIR / "txf_daily.png", CHARTS_DIR / "txf_weekly.png"],
+        image_paths=[CHARTS_DIR / "txf_daily.png", CHARTS_DIR / "txf_weekly.png", CHARTS_DIR / "txf_4h.png"],
     )
     (REPORTS_DIR / "agent5_judge_verdict.md").write_text(text + "\n", encoding="utf-8")
     print("Updated reports/agent5_judge_verdict.md")
@@ -391,6 +417,7 @@ def publish_reports_and_readme(mode: str, dry_run: bool) -> None:
     time_str = now_tw.strftime("%Y-%m-%d %H:%M UTC+8")
 
     sig = json.loads((BACKTEST_DIR / "current_market_signals.json").read_text(encoding="utf-8"))
+    h4_sig = json.loads((BACKTEST_DIR / "current_4h_signals.json").read_text(encoding="utf-8")) if (BACKTEST_DIR / "current_4h_signals.json").exists() else {}
     sched = json.loads((BASE_DIR / "schedule_config.json").read_text(encoding="utf-8")) if (BASE_DIR / "schedule_config.json").exists() else {}
     judge_md = (REPORTS_DIR / "agent5_judge_verdict.md").read_text(encoding="utf-8") if (REPORTS_DIR / "agent5_judge_verdict.md").exists() else ""
     agent4_md = (REPORTS_DIR / "agent4_chart_analysis.md").read_text(encoding="utf-8") if (REPORTS_DIR / "agent4_chart_analysis.md").exists() else ""
@@ -400,7 +427,12 @@ def publish_reports_and_readme(mode: str, dry_run: bool) -> None:
     d_struct = sig.get("daily_structure_completed", {})
     live = sig.get("live_partial_session")
     latest_d = d_struct.get("latest_completed_bar", {})
-    mode_label = "每週校準模式（全 5 Agent：含 Agent 2＋3 重跑）" if mode == "weekly" else "每日盤前模式（輕量版：Agent 1 → 4 → 5，沿用本週鎖定 SOP）"
+    latest_4h = h4_sig.get("latest_4h_bar", {})
+    m1_4h_status = h4_sig.get("m1_4h_live_signal", {}).get("status", "N/A")
+    h4_short_veto = h4_sig.get("weekly_bias_gate", {}).get("short_regime_veto_warning", False)
+    h4_status_badge = f"`{m1_4h_status}`" + ("（週空頭僅供觀察，不單獨配置 4H 空單）" if h4_short_veto else "（上限 `0.25R`）")
+
+    mode_label = "每週校準模式（全 5 Agent：含 Agent 2 [@LunTrading + ICT]＋Agent 3 7年回測）" if mode == "weekly" else "每日盤前模式（輕量版：Agent 1 [日/週/4H] → Agent 4 → Agent 5，沿用本週鎖定 SOP）"
     next_cal = sched.get("state", {}).get("next_weekly_calibration_due", "每週六 06:00 UTC+8")
     last_cal = sched.get("state", {}).get("last_weekly_calibration_date", "N/A")
 
@@ -409,13 +441,30 @@ def publish_reports_and_readme(mode: str, dry_run: bool) -> None:
         if isinstance(live, dict) and live.get("ohlcv")
         else "- **最新夜盤盤前參考**：無較新未完成夜盤（最新即已完成日盤）"
     )
+    h4_line = (
+        f"- **最新 4H 輔助模組（`{latest_4h.get('datetime')}`）**：收 `{latest_4h.get('close', 0):,.0f}`｜`4H ATR_14 = {latest_4h.get('atr14_4h', 0):,.1f}`｜`M1_4H (3.0R)` 狀態：{h4_status_badge}"
+        if latest_4h
+        else "- **最新 4H 輔助模組**：無 4H 資料"
+    )
+
+    mtf_chart_md = (
+        "\n### 7 年多週期實測對比（日 K 主力 vs 4H / 1H / 15m）\n![MTF Comparison](../charts/mtf_comparison_equity_curves.png)\n"
+        if (CHARTS_DIR / "mtf_comparison_equity_curves.png").exists()
+        else ""
+    )
+    mtf_chart_readme = (
+        "\n### 7 年多週期實測對比（日 K 主力 vs 4H / 1H / 15m）\n![MTF Comparison](charts/mtf_comparison_equity_curves.png)\n"
+        if (CHARTS_DIR / "mtf_comparison_equity_curves.png").exists()
+        else ""
+    )
 
     latest_report = f"""# 台指期（TXF）5-Agent SMC 自動化決策日報
 
 - **產出時間**：`{time_str}`
 - **執行模式**：**{mode_label}**{"（Dry-Run 本地測試）" if dry_run else ""}
-- **本週鎖定 SOP**：`{sig.get('winning_sop_strategy')}`（主）＋ `{sig.get('runner_up_strategy')}`（次）
-- **上次週校準 / 下次週校準**：`{last_cal}` / `{next_cal}`（每週六 06:00 台灣時間）
+- **本週鎖定主力 SOP**：`{sig.get('winning_sop_strategy')}`（主）＋ `{sig.get('runner_up_strategy')}`（次）
+- **4H 選配輔助模組**：`M1_4H_RefinedSweep (3.0R)`（上限 `0.25R`；15m/1H 已實證淘汰）
+- **上次週校準 / 下次週校準**：`{last_cal}` / `{next_cal}`（每週六 06:00 台灣時間，追蹤 `@LunTrading`＋`@InnerCircleTrader`）
 
 > ### ⚖️ Agent 5（裁判 Judge）最終裁決：**{verdict}**（信心度：`{conf}`）
 
@@ -424,13 +473,14 @@ def publish_reports_and_readme(mode: str, dry_run: bool) -> None:
 ## 關鍵行情與結構速覽
 - **最後完整日 K（`{latest_d.get('date')}`）**：開 `{latest_d.get('open', 0):,.0f}` / 高 `{latest_d.get('high', 0):,.0f}` / 低 `{latest_d.get('low', 0):,.0f}` / 收 **`{latest_d.get('close', 0):,.0f}`**｜成交量 `{latest_d.get('volume', 0):,}`（`RVOL={d_struct.get('rvol_latest')}`）
 {live_line}
+{h4_line}
 - **週 K 大方向（截至 `{w_struct.get('week_ending')}`）**：**`{w_struct.get('w_bias_label')}`**（`W_EMA20 = {w_struct.get('w_ema20', 0):,.1f}`｜`Weekly EQ = {w_struct.get('w_equilibrium_50pct', 0):,.1f}`｜位置 `W_pos = {w_struct.get('w_pos_completed_close')}`）
 - **關鍵流動性池**：`PWH = {w_struct.get('pwh_for_upcoming_week', 0):,.0f}`｜`PWL = {w_struct.get('pwl_for_upcoming_week', 0):,.0f}`｜`20D High = {d_struct.get('rolling_20d_high_incl_latest', 0):,.0f}`｜`20D Low = {d_struct.get('rolling_20d_low_incl_latest', 0):,.0f}`
 - **波動率狀態**：`ATR_14 = {d_struct.get('atr14', 0):,.1f}` 點（`{d_struct.get('atr_pct_of_close')}%`，7 年第 `{d_struct.get('atr_pct_7y_percentile')}` 百分位）
 
 ---
 
-## 日 K 與週 K 圖表（官方期交所校正數據＋SMC 標註）
+## 三週期 K 線圖表（官方期交所校正數據＋SMC 標註）
 
 ### 台指期日 K（含成交量、KD、MACD）
 ![TXF Daily K](../charts/txf_daily.png)
@@ -438,9 +488,12 @@ def publish_reports_and_readme(mode: str, dry_run: bool) -> None:
 ### 台指期週 K（含成交量、KD、MACD）
 ![TXF Weekly K](../charts/txf_weekly.png)
 
+### 台指期 4 小時 K（`M1_4H` 輔助觀察模組＋4H OB/FVG）
+![TXF 4H K](../charts/txf_4h.png)
+
 ### 7 年 SMC 量化回測績效曲線（每週六校準更新）
 ![Backtest Equity Curves](../charts/backtest_equity_curves.png)
-
+{mtf_chart_md}
 ---
 
 ## Agent 5（魔鬼代言人／裁判）完整裁決報告
@@ -472,8 +525,8 @@ def publish_reports_and_readme(mode: str, dry_run: bool) -> None:
     readme = f"""# 台指期（TXF）5-Agent SMC 自動化分析儀表板
 
 > **自動排程（台灣時間 UTC+8）**
-> - **週一～週五 06:00**：Daily Mode（`Agent 1 → Agent 4 → Agent 5`，沿用本週鎖定 SOP）
-> - **每週六 06:00**：Weekly Calibration Mode（`Agent 1 + Agent 2 → Agent 3 7年回測 → Agent 4 → Agent 5`）
+> - **週一～週五 06:00**：Daily Mode（`Agent 1 [日/週/4H] → Agent 4 → Agent 5`，沿用本週鎖定 SOP）
+> - **每週六 06:00**：Weekly Calibration Mode（`Agent 1 + Agent 2 [@LunTrading & @InnerCircleTrader] → Agent 3 7年回測 → Agent 4 → Agent 5`）
 
 ## 最新裁判摘要（更新於 `{time_str}`）
 
@@ -484,12 +537,13 @@ def publish_reports_and_readme(mode: str, dry_run: bool) -> None:
 | **週 K 大方向（`{w_struct.get('week_ending')}`）** | **`{w_struct.get('w_bias_label')}`**（`W_pos = {w_struct.get('w_pos_completed_close')}`） |
 | **最後完整日收盤（`{latest_d.get('date')}`）** | **`{latest_d.get('close', 0):,.0f}`**（`ATR_14 = {d_struct.get('atr14', 0):,.1f}` / `ATR% = {d_struct.get('atr_pct_of_close')}%`） |
 | **關鍵流動性池** | `PWH {w_struct.get('pwh_for_upcoming_week', 0):,.0f}` ／ `PWL {w_struct.get('pwl_for_upcoming_week', 0):,.0f}` ／ `20D {d_struct.get('rolling_20d_low_incl_latest', 0):,.0f}–{d_struct.get('rolling_20d_high_incl_latest', 0):,.0f}` |
-| **本週勝出 SOP** | `{sig.get('winning_sop_strategy')}`（主）＋ `{sig.get('runner_up_strategy')}`（次） |
+| **本週勝出主力 SOP（日/週）** | `{sig.get('winning_sop_strategy')}`（主）＋ `{sig.get('runner_up_strategy')}`（次） |
+| **4H 輔助模組（`M1_4H 3.0R`）** | {h4_status_badge}（最新 4H：`{latest_4h.get('datetime', 'N/A')}` 收 `{latest_4h.get('close', 0):,.0f}`） |
 | **完整裁判報告** | 👉 **[閱讀最新完整報告 (`reports/LATEST_REPORT.md`)](reports/LATEST_REPORT.md)** |
 
 ---
 
-## 最新日 K / 週 K 圖表
+## 最新日 K / 週 K / 4H 圖表
 
 ### 日 K（含成交量、Stoch、MACD、SMC 區域）
 ![TXF Daily K](charts/txf_daily.png)
@@ -497,9 +551,12 @@ def publish_reports_and_readme(mode: str, dry_run: bool) -> None:
 ### 週 K（含成交量、Stoch、MACD、週線 FVG）
 ![TXF Weekly K](charts/txf_weekly.png)
 
+### 4 小時 K（`M1_4H` 輔助觀察模組＋4H OB/FVG）
+![TXF 4H K](charts/txf_4h.png)
+
 ### 7 年 Python 量化回測績效曲線
 ![Backtest Equity Curves](charts/backtest_equity_curves.png)
-
+{mtf_chart_readme}
 ---
 
 ## 歷史歸檔報告
@@ -509,6 +566,10 @@ def publish_reports_and_readme(mode: str, dry_run: bool) -> None:
 
 ### 每週策略校準報告（週六 06:00）
 {weekly_links}
+
+### 深度量化專題報告
+- [Agent 2 `@LunTrading` & `@InnerCircleTrader` 多週期研究](reports/agent2_lun_ict_mtf_research.md)
+- [Agent 3 7 年日 K vs 4H/1H/15m 量化回測報告](reports/agent3_mtf_backtest_report.md)
 
 ---
 
@@ -545,11 +606,15 @@ def main() -> None:
 
     py = sys.executable
 
-    # Stage 1: Agent 1 Data Update
-    run_step([py, str(DATA_DIR / "fetch_txf_data.py")], "Agent 1 - Fetch TXF OHLCV")
+    # Stage 1a: Agent 1 Daily/Weekly + 4H Data Update
+    run_step([py, str(DATA_DIR / "fetch_txf_data.py")], "Agent 1 - Fetch TXF Daily/Weekly OHLCV")
+    try:
+        run_step([py, str(DATA_DIR / "fetch_txf_intraday.py"), "--only-4h"], "Agent 1 - Incremental 4H OHLCV Refresh")
+    except Exception as exc:
+        print(f"Warning: 4H incremental refresh failed ({exc}); continuing with existing data/txf_4h.csv.")
 
     if args.mode == "weekly":
-        # Stage 2 (Weekly Only): Agent 2 SMC Web Research + Agent 3 Full 7Y Backtest
+        # Stage 2 (Weekly Only): Agent 2 SMC Web Research (@LunTrading + @InnerCircleTrader) + Agent 3 Full 7Y Backtest
         if not args.dry_run_no_llm:
             run_agent2_llm(args.model)
         run_step([py, str(BACKTEST_DIR / "smc_backtest.py"), "--mode", "full"], "Agent 3 - Weekly Full 7Y Backtest")
@@ -558,8 +623,9 @@ def main() -> None:
         # Daily Mode: Fast signals-only refresh using locked weekly SOP
         run_step([py, str(BACKTEST_DIR / "smc_backtest.py"), "--mode", "signals-only"], "Agent 1 - Fast Daily Signal Refresh")
 
-    # Stage 1b: Agent 1 Chart Generation (zero-missing-bar Daily K & Weekly K)
-    run_step([py, str(SCRIPTS_DIR / "generate_charts.py")], "Agent 1 - Render Daily/Weekly K Charts")
+    # Stage 1b: 4H Secondary Sleeve Signals + Render Daily/Weekly/4H Charts
+    run_step([py, str(SCRIPTS_DIR / "compute_4h_signals.py")], "Agent 1 - Compute 4H SMC & M1_4H Sleeve Signals")
+    run_step([py, str(SCRIPTS_DIR / "generate_charts.py")], "Agent 1 - Render Daily/Weekly/4H K Charts")
 
     # Stage 3b: Deterministic Forensic Audit Stats for Agent 5
     compute_forensic_audit_stats()

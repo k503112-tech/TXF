@@ -80,12 +80,24 @@ def draw_kline_chart(
     # Background SMC zones
     w_struct = signals.get("weekly_structure_completed", {})
     d_struct = signals.get("daily_structure_completed", {})
+    h4_struct = signals.get("h4_structure", {})
     if is_weekly:
         for fvg in w_struct.get("active_weekly_bull_fvgs", [])[-2:]:
             ax_p.axhspan(fvg["bot"], fvg["top"], color="#34a853", alpha=0.11, zorder=0)
             ax_p.text(1, fvg["top"], f" W-Bull FVG {fvg['bot']:,.0f}-{fvg['top']:,.0f}", fontsize=7.5, color="#137333", va="top")
         for fvg in w_struct.get("active_weekly_bear_fvgs", [])[-2:]:
             ax_p.axhspan(fvg["bot"], fvg["top"], color="#ea4335", alpha=0.11, zorder=0)
+    elif h4_struct:
+        for fvg in h4_struct.get("active_4h_bearish_fvgs", [])[-2:]:
+            ax_p.axhspan(fvg["bot"], fvg["top"], color="#ea4335", alpha=0.13, zorder=0)
+            ax_p.text(1, fvg["top"], f" 4H-Bear FVG {fvg['bot']:,.0f}-{fvg['top']:,.0f}", fontsize=7.5, color="#a50e0e", va="top")
+        for fvg in h4_struct.get("active_4h_bullish_fvgs", [])[-2:]:
+            ax_p.axhspan(fvg["bot"], fvg["top"], color="#34a853", alpha=0.12, zorder=0)
+            ax_p.text(1, fvg["top"], f" 4H-Bull FVG {fvg['bot']:,.0f}-{fvg['top']:,.0f}", fontsize=7.5, color="#137333", va="top")
+        for ob in h4_struct.get("active_4h_bearish_obs", [])[-1:]:
+            ax_p.axhspan(ob["bot"], ob["top"], facecolor="#c5221f", alpha=0.07, hatch="\\\\", edgecolor="#c5221f", linewidth=0.4, zorder=0)
+        for ob in h4_struct.get("active_4h_bullish_obs", [])[-1:]:
+            ax_p.axhspan(ob["bot"], ob["top"], facecolor="#137333", alpha=0.07, hatch="///", edgecolor="#137333", linewidth=0.4, zorder=0)
     else:
         for fvg in d_struct.get("active_bearish_fvgs", [])[-2:]:
             ax_p.axhspan(fvg["bot"], fvg["top"], color="#ea4335", alpha=0.12, zorder=0)
@@ -198,7 +210,8 @@ def draw_kline_chart(
     ticks = list(range(0, n, step))
     if (n - 1) not in ticks:
         ticks.append(n - 1)
-    labels = [view["date"].iloc[t].strftime("%Y-%m-%d") for t in ticks]
+    fmt = "%m-%d %H:%M" if h4_struct else "%Y-%m-%d"
+    labels = [view["date"].iloc[t].strftime(fmt) for t in ticks]
     ax_m.set_xticks(ticks)
     ax_m.set_xticklabels(labels, rotation=20, ha="right", fontsize=8)
     ax_p.set_xlim(-1, n + 1.5)
@@ -249,6 +262,26 @@ def main() -> None:
         is_weekly=True,
         live_date=live_week_date,
     )
+
+    csv_4h = DATA_DIR / "txf_4h.csv"
+    if csv_4h.exists():
+        h4_df = pd.read_csv(csv_4h, parse_dates=["datetime"]).sort_values("datetime").reset_index(drop=True)
+        h4_df = h4_df.rename(columns={"datetime": "date"})
+        h4_sig = {}
+        h4_sig_path = BACKTEST_DIR / "current_4h_signals.json"
+        if h4_sig_path.exists():
+            h4_sig = json.loads(h4_sig_path.read_text(encoding="utf-8"))
+        sig_4h_bundle = dict(signals)
+        sig_4h_bundle["h4_structure"] = h4_sig
+        draw_kline_chart(
+            h4_df,
+            bars_to_show=120,
+            title="TXF (Taiwan Index Futures) 4H K - Secondary Sleeve M1_4H (<=0.25R) + SMC OB/FVG",
+            out_path=CHARTS_DIR / "txf_4h.png",
+            signals=sig_4h_bundle,
+            is_weekly=False,
+            live_date=None,
+        )
 
 
 if __name__ == "__main__":

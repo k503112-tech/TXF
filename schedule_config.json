@@ -1,16 +1,19 @@
 {
-  "pipeline_name": "TXF 5-Agent SMC Trading Analysis (Dual-Cadence Strict Mode)",
+  "pipeline_name": "TXF 5-Agent SMC Trading Analysis (Dual-Cadence Strict Mode + 4H Secondary Sleeve)",
   "symbol": "TXF (TWF:TXF)",
   "source_url": "https://invest.cnyes.com/futures/TWF/TXF",
   "timezone": "Asia/Taipei (UTC+8)",
+  "agent2_pinned_sources": [
+    "https://www.youtube.com/@LunTrading",
+    "https://www.youtube.com/@InnerCircleTrader"
+  ],
   "cadence": {
     "daily_mon_fri": {
       "schedule_local": "Mon-Fri 06:00 Asia/Taipei (UTC+8)",
       "cron_utc": "0 22 * * 0-4",
-      "description": "週一～週五早上 06:00（台灣時間，夜盤 05:00 收盤後、08:45 日盤開盤前）執行：擷取最新日K/週K圖與數據，沿用本週鎖定 SOP 進行看圖判讀與裁判裁決。",
-      "session_note": "06:00 UTC+8 剛好在夜盤（15:00–05:00）收盤後 1 小時。歷史回測與收盤結構判斷以「最近一個已完成全日盤（13:45 收盤）」為準，05:00 剛結束之夜盤標註為 T+1 盤前最新報價參考（不可誤當完整日盤成交量）。",
+      "description": "週一～週五早上 06:00（台灣時間）：更新日/週/4H 數據與三週期圖表，沿用本週鎖定主力 SOP（日K S2/S3）與 4H 輔助模組（M1_4H 3.0R, <=0.25R）執行 Agent 4 看圖與 Agent 5 裁判。",
       "agents": [
-        "Agent 1 (行情與圖表官)",
+        "Agent 1 (行情與日/週/4H 圖表官)",
         "Agent 4 (看圖實戰分析師)",
         "Agent 5 (魔鬼代言人 / 風險審查裁判)"
       ],
@@ -20,13 +23,12 @@
       ]
     },
     "weekly_once": {
-      "schedule_local": "Once per week (Monday 06:00 or Saturday 06:00 Asia/Taipei)",
-      "cron_utc_mon_6am": "0 22 * * 0",
-      "cron_utc_sat_6am": "0 22 * * 5",
-      "description": "每週執行一次：重新廣蒐最新 SMC 資源並以最新完整週線數據重跑 7 年 IS/OOS 量化回測，校準下週勝出 SOP。",
+      "schedule_local": "Saturday 06:00 Asia/Taipei (UTC+8)",
+      "cron_utc": "0 22 * * 5",
+      "description": "每週六早上 06:00：追蹤 @LunTrading 與 @InnerCircleTrader 高週期 SMC 更新，重跑 7 年 IS/OOS 量化回測校準下週 SOP。",
       "agents": [
-        "Agent 1 (行情與圖表官)",
-        "Agent 2 (SMC 情報官)",
+        "Agent 1 (行情與日/週/4H 圖表官)",
+        "Agent 2 (SMC 情報官: @LunTrading + @InnerCircleTrader)",
         "Agent 3 (Python 量化回測官)",
         "Agent 4 (看圖實戰分析師)",
         "Agent 5 (魔鬼代言人 / 風險審查裁判)"
@@ -34,10 +36,12 @@
     }
   },
   "state": {
-    "last_weekly_calibration_date": "2026-12-26",
+    "last_weekly_calibration_date": "2026-12-27",
     "next_weekly_calibration_due": "2027-01-02",
     "active_primary_sop": "S2_ICT_TurtleSoup_Sweep",
     "active_secondary_sop": "S3_TTrades_WeeklyDaily_CISD",
+    "active_4h_optional_sleeve": "M1_4H_RefinedSweep (3.0R, <=0.25R, Long-biased; veto standalone 4H shorts when W_bias == -1)",
+    "rejected_timeframes": ["15m", "1H"],
     "active_sop_report": "/home/antigravity/txf_smc_agents/reports/agent3_backtest_report.md",
     "active_backtest_json": "/home/antigravity/txf_smc_agents/backtest/backtest_results.json"
   }

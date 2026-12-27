@@ -1,0 +1,190 @@
+{
+  "instrument": "TXF (Taiwan Index Futures, 台指期近一, Front-Month Continuous Full-Session 夜盤+日盤)",
+  "generated_at_utc": "2026-12-27T13:32:22Z",
+  "generated_at_taipei": "2026-12-27 21:32:22 UTC+8",
+  "mode": "incremental",
+  "timezone": "Asia/Taipei (UTC+8)",
+  "taifex_session_hours": {
+    "day_session": "08:45 - 13:45 UTC+8 (13:30 close on monthly expiry day, 3rd Wednesday)",
+    "night_session": "15:00 - 05:00 UTC+8 (after-hours T+1 session)",
+    "4h_bar_alignment_hhmm": [
+      "15:00",
+      "19:00",
+      "23:00",
+      "03:00",
+      "08:45",
+      "12:45"
+    ],
+    "1h_bar_alignment_hhmm": [
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00",
+      "22:00",
+      "23:00",
+      "00:00",
+      "01:00",
+      "02:00",
+      "03:00",
+      "04:00",
+      "08:45",
+      "09:45",
+      "10:45",
+      "11:45",
+      "12:45"
+    ]
+  },
+  "rollover_methodology": "Unadjusted front-month continuous contract stitched across official TAIFEX monthly contracts (TAIFEX:TXF<MonthCode><YYYY>, 2020-01 to present). Each contract is active up to its final TAIFEX settlement bar (~13:15/13:30 on expiry Wednesday), rolling seamlessly to the next month at 15:00 night-session open—100% aligned with txf_daily.csv.",
+  "data_sources_probed": {
+    "primary_selected": {
+      "provider": "TradingView Official TAIFEX Market Datafeed (WebSocket)",
+      "endpoint": "wss://data.tradingview.com/socket.io/websocket",
+      "symbols": "TAIFEX:TXFF2020 .. TAIFEX:TXFF2027 (stitched front-month continuous)",
+      "authentic_futures": true,
+      "covers_night_and_day_sessions": true,
+      "continuous_single_query_limit_TXF1!": "4,999 bars per timeframe (15m ~3.25m, 1H ~13m, 4H ~3.4y)",
+      "monthly_contract_stitching_depth": "2020-01-02 to present (~7 years) for 15m, 1H, and 4H"
+    },
+    "cnyes_charting_api": {
+      "endpoint": "https://ws.api.cnyes.com/ws/api/v1/charting/history?symbol=TWF:TXF:FUTURES",
+      "resolution_15_30_60_240": "HTTP 404 (頁面或商品不存在)",
+      "resolution_1_5_10": "HTTP 200 but ignores from/to timestamps; returns latest single session only (815 1m / 168 5m / 84 10m bars)",
+      "role": "Independent live-session cross-verification source"
+    },
+    "finmind_api": {
+      "endpoint": "https://api.finmindtrade.com/api/v4/data",
+      "TaiwanFuturesDaily": "Free (used for txf_daily.csv)",
+      "TaiwanFuturesTick_and_KBar": "HTTP 400 (paid sponsor tier required)"
+    },
+    "taifex_official_web": {
+      "30day_tick_zips_and_mis": "HTTP 403 WAF/bot block from cloud IPs; openapi.taifex.com.tw timed out"
+    },
+    "yahoo_finance_and_yahoo_tw": {
+      "query1_v8_futures": "HTTP 404 for WTX=F, TXF=F, WTX& (no TXF futures available)",
+      "query1_v8_spot_TWII": "Spot index ^TWII only (day session 09:00-13:30, 60m=730d, 15m=60d; NOT futures, excluded)",
+      "yahoo_tw_ApacLibraCharts": "WTX& returns 1m bars capped at 1d single session only"
+    }
+  },
+  "timeframes": {
+    "4h": {
+      "file": "/home/antigravity/txf_smc_agents/data/txf_4h.csv",
+      "tradingview_interval": "240",
+      "row_count": 10134,
+      "start_datetime": "2020-01-02 08:45:00",
+      "end_datetime": "2026-12-25 03:00:00",
+      "ohlc_invariants_pass": true,
+      "volume_positive_pass": true,
+      "strictly_sorted_unique_pass": true,
+      "session_bar_counts": {
+        "day": 3389,
+        "night": 6745
+      },
+      "unique_hhmm_slots": [
+        "03:00",
+        "08:45",
+        "12:45",
+        "15:00",
+        "19:00",
+        "23:00"
+      ],
+      "contracts_first_last": [
+        "202001",
+        "202701"
+      ],
+      "distinct_contracts_count": 85,
+      "stitch_stats": {
+        "contracts_used": 2,
+        "dropped_zero_volume": 0,
+        "dropped_non_positive_price": 0,
+        "ohlc_invariant_violations_raw": 0,
+        "duplicate_timestamps_resolved": 0
+      },
+      "rollover_count": 1,
+      "gap_analysis": {
+        "within_session_gap_events": 0,
+        "total_missing_within_session_bars": 0,
+        "sample_gaps": []
+      },
+      "daily_csv_verification": {
+        "timeframe": "4h",
+        "daily_csv_total_days": 1697,
+        "overlapping_trading_days": 1697,
+        "missing_trading_days_count": 0,
+        "missing_trading_days_sample": [],
+        "exact_open_high_low_match_days": 1680,
+        "exact_open_high_low_match_pct": 99.0,
+        "median_abs_diff_pts": {
+          "open": 0.0,
+          "high": 0.0,
+          "low": 0.0,
+          "close": 2.0
+        },
+        "mean_abs_diff_pts": {
+          "open": 1.19,
+          "high": 0.33,
+          "low": 0.59,
+          "close": 4.74
+        },
+        "close_within_5pts_pct": 81.97,
+        "median_volume_ratio_intraday_vs_daily": 0.9978,
+        "note": "txf_daily.csv uses official TAIFEX daily settlement_price as close (which may differ by a few points from the 13:45 last traded close on volatile days and by rollover basis on expiry days), whereas Open/High/Low reflect actual traded prices.",
+        "top_5_close_diffs": [
+          {
+            "date": "2026-11-06",
+            "intraday_close": 39786.0,
+            "daily_settlement": 39652.0,
+            "abs_diff": 134.0,
+            "o_diff": 0.0,
+            "h_diff": 0.0,
+            "l_diff": 0.0
+          },
+          {
+            "date": "2026-07-17",
+            "intraday_close": 42725.0,
+            "daily_settlement": 42604.0,
+            "abs_diff": 121.0,
+            "o_diff": 0.0,
+            "h_diff": 0.0,
+            "l_diff": 0.0
+          },
+          {
+            "date": "2026-03-09",
+            "intraday_close": 31786.0,
+            "daily_settlement": 31902.0,
+            "abs_diff": 116.0,
+            "o_diff": 0.0,
+            "h_diff": 0.0,
+            "l_diff": 0.0
+          },
+          {
+            "date": "2026-11-16",
+            "intraday_close": 40885.0,
+            "daily_settlement": 40781.0,
+            "abs_diff": 104.0,
+            "o_diff": 0.0,
+            "h_diff": 0.0,
+            "l_diff": 0.0
+          },
+          {
+            "date": "2026-07-24",
+            "intraday_close": 43905.0,
+            "daily_settlement": 43814.0,
+            "abs_diff": 91.0,
+            "o_diff": 0.0,
+            "h_diff": 0.0,
+            "l_diff": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "cross_timeframe_consistency": {
+    "skipped": "only-4h fast mode"
+  },
+  "cnyes_live_cross_verification": {
+    "skipped": "only-4h fast mode"
+  }
+}

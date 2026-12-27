@@ -3,3 +3,7 @@ __pycache__/
 .env
 .venv/
 .DS_Store
+# Exclude heavy 15m (7.6MB) & 1H (2MB) CSVs; 15m/1H are formally rejected for live execution.
+# Keep data/txf_4h.csv (624KB) tracked for the 4H secondary sleeve & chart.
+data/txf_15m.csv
+data/txf_1h.csv

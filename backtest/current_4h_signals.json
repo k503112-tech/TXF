@@ -1,5 +1,5 @@
 {
-  "generated_at_taipei": "2026-12-27 22:30:05 UTC+8",
+  "generated_at_taipei": "2026-12-28 09:59:34 UTC+8",
   "sleeve_name": "M1_4H_RefinedSweep (3.0R TP, Strict Weekly Bias ON)",
   "sleeve_role": "OPTIONAL_SECONDARY_SLEEVE_MAX_0.25R (Never replaces Primary Daily S2+S3)",
   "weekly_bias_gate": {
@@ -9,30 +9,21 @@
     "warning_note": "CRITICAL: 7Y M1_4H Shorts lost -0.45R (N=116) vs Longs +39.17R (N=263). While W_bias == -1 (BEARISH), use 4H chart for structural POI/sweep confirmation ONLY; DO NOT allocate live risk to standalone 4H shorts unless Judge explicitly approves."
   },
   "latest_4h_bar": {
-    "datetime": "2026-12-25 03:00",
-    "session": "night",
+    "datetime": "2026-12-28 08:45",
+    "session": "day",
     "contract": "202701",
-    "open": 38302.0,
-    "high": 38334.0,
-    "low": 37901.0,
-    "close": 37988.0,
-    "volume": 2646,
-    "atr14_4h": 487.3,
-    "ema20_4h": 38348.3,
-    "ema50_4h": 38432.3,
-    "rvol_4h": 0.19,
-    "sl_cost_floor_pts": 219.3
+    "open": 37966.0,
+    "high": 38500.0,
+    "low": 37309.0,
+    "close": 37699.0,
+    "volume": 23797,
+    "atr14_4h": 537.5,
+    "ema20_4h": 38286.5,
+    "ema50_4h": 38403.6,
+    "rvol_4h": 1.79,
+    "sl_cost_floor_pts": 241.9
   },
   "recent_6_4h_bars": [
-    {
-      "datetime": "2026-12-24 08:45",
-      "session": "day",
-      "open": 37935.0,
-      "high": 38471.0,
-      "low": 37777.0,
-      "close": 38198.0,
-      "volume": 36204
-    },
     {
       "datetime": "2026-12-24 12:45",
       "session": "day",
@@ -77,6 +68,15 @@
       "low": 37901.0,
       "close": 37988.0,
       "volume": 2646
+    },
+    {
+      "datetime": "2026-12-28 08:45",
+      "session": "day",
+      "open": 37966.0,
+      "high": 38500.0,
+      "low": 37309.0,
+      "close": 37699.0,
+      "volume": 23797
     }
   ],
   "h4_internal_trend": "BEARISH",
@@ -180,8 +180,17 @@
     }
   ],
   "m1_4h_live_signal": {
-    "status": "NO_ACTIVE_4H_SETUP",
-    "detail": {},
+    "status": "ACTIVE_4H_SHORT_RECLAIM_VETO_WARNING",
+    "detail": {
+      "pool": "PDH",
+      "level": 38471.0,
+      "pierce_pts": 29.0,
+      "wick_ratio": 0.673,
+      "est_entry": 37699.0,
+      "est_sl": 38580.6,
+      "est_risk_pts": 881.6,
+      "est_tp_3R": 35054.2
+    },
     "watch_pools": {
       "PWH": 40074.0,
       "PWL": 37272.0,

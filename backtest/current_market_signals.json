@@ -553,20 +553,20 @@
   "live_partial_session": {
     "date": "2026-12-28",
     "status": "INCOMPLETE_LIVE_NIGHT_SESSION_EXCLUDED_FROM_BACKTEST",
-    "reason": "Live/after-hours cnyes session (2026-12-28) is strictly newer than last settled TAIFEX full day (2026-12-24); volume=19,442 vs 20D SMA 110,976.",
+    "reason": "Live/after-hours cnyes session (2026-12-28) is strictly newer than last settled TAIFEX full day (2026-12-24); volume=46,481 vs 20D SMA 110,976.",
     "ohlcv": {
       "open": 38190.0,
       "high": 38746.0,
-      "low": 37901.0,
-      "close": 37988.0,
-      "volume": 19442
+      "low": 37309.0,
+      "close": 37701.0,
+      "volume": 46481
     },
     "vs_completed_week": {
       "completed_week_ending": "2026-12-25",
       "pwh": 40074.0,
       "pwl": 37272.0,
       "weekly_eq": 41992.0,
-      "w_pos_live_close": 0.258,
+      "w_pos_live_close": 0.2407,
       "swept_pwh": false,
       "swept_pwl": false,
       "inside_prior_week_range": true

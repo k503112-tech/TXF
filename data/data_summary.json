@@ -1,7 +1,7 @@
 {
   "instrument": "TXF (Taiwan Index Futures, 台指期近一, Front-Month Continuous Full-Session 夜盤+日盤)",
-  "generated_at_utc": "2026-12-27T14:30:00Z",
-  "generated_at_taipei": "2026-12-27 22:29:58 UTC+8",
+  "generated_at_utc": "2026-12-28T01:59:32Z",
+  "generated_at_taipei": "2026-12-28 09:59:30 UTC+8",
   "data_sources": {
     "primary_historical": {
       "provider": "FinMind API (Official TAIFEX TaiwanFuturesDaily, data_id=TX)",
@@ -19,9 +19,9 @@
     }
   },
   "files": {
-    "daily_csv": "/home/antigravity/txf_smc_agents/data/txf_daily.csv",
-    "weekly_csv": "/home/antigravity/txf_smc_agents/data/txf_weekly.csv",
-    "summary_json": "/home/antigravity/txf_smc_agents/data/data_summary.json"
+    "daily_csv": "/home/runner/work/TXF/TXF/data/txf_daily.csv",
+    "weekly_csv": "/home/runner/work/TXF/TXF/data/txf_weekly.csv",
+    "summary_json": "/home/runner/work/TXF/TXF/data/data_summary.json"
   },
   "daily_stats": {
     "row_count": 1697,
@@ -43,19 +43,19 @@
     "cnyes_live_quote": {
       "symbol": "TWF:TXF:FUTURES",
       "name": "台指期",
-      "last_price": 37988.0,
-      "day_low": 37901.0,
+      "last_price": 37701.0,
+      "day_low": 37309.0,
       "day_high": 38746.0,
       "prev_close": 38287.0,
-      "volume": 19442.0
+      "volume": 46481.0
     },
     "our_latest_bar": {
       "date": "2026-12-28",
       "open": 38190.0,
       "high": 38746.0,
-      "low": 37901.0,
-      "close": 37988.0,
-      "volume": 19442
+      "low": 37309.0,
+      "close": 37701.0,
+      "volume": 46481
     },
     "matches_cnyes_live_quote": true,
     "range_52w": {
@@ -64,7 +64,7 @@
       "high": 50265.0,
       "high_date": "2026-10-07"
     },
-    "cnyes_overlap_daily_ohl_exact_match": "239/243",
+    "cnyes_overlap_daily_ohl_exact_match": "238/242",
     "cnyes_weekly_last_8_alignment": [
       {
         "week_ending": "2026-11-13",
@@ -183,16 +183,16 @@
         "our_ohlc": [
           38190.0,
           38746.0,
-          37901.0,
-          37988.0
+          37309.0,
+          37701.0
         ],
         "cnyes_ohlc": [
           38190.0,
           38746.0,
-          37901.0,
-          37988.0
+          37309.0,
+          37698.0
         ],
-        "exact_ohlc_match": true
+        "exact_ohlc_match": false
       }
     ]
   },
@@ -273,9 +273,9 @@
       "date": "2026-12-28",
       "open": 38190.0,
       "high": 38746.0,
-      "low": 37901.0,
-      "close": 37988.0,
-      "volume": 19442
+      "low": 37309.0,
+      "close": 37701.0,
+      "volume": 46481
     }
   ],
   "latest_8_weekly_bars": [
@@ -339,9 +339,9 @@
       "date": "2027-01-01",
       "open": 38190.0,
       "high": 38746.0,
-      "low": 37901.0,
-      "close": 37988.0,
-      "volume": 19442
+      "low": 37309.0,
+      "close": 37701.0,
+      "volume": 46481
     }
   ]
 }

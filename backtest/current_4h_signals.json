@@ -1,5 +1,5 @@
 {
-  "generated_at_taipei": "2026-12-28 09:59:34 UTC+8",
+  "generated_at_taipei": "2026-12-29 09:42:46 UTC+8",
   "sleeve_name": "M1_4H_RefinedSweep (3.0R TP, Strict Weekly Bias ON)",
   "sleeve_role": "OPTIONAL_SECONDARY_SLEEVE_MAX_0.25R (Never replaces Primary Daily S2+S3)",
   "weekly_bias_gate": {
@@ -9,83 +9,78 @@
     "warning_note": "CRITICAL: 7Y M1_4H Shorts lost -0.45R (N=116) vs Longs +39.17R (N=263). While W_bias == -1 (BEARISH), use 4H chart for structural POI/sweep confirmation ONLY; DO NOT allocate live risk to standalone 4H shorts unless Judge explicitly approves."
   },
   "latest_4h_bar": {
-    "datetime": "2026-12-28 08:45",
+    "datetime": "2026-12-29 08:45",
     "session": "day",
     "contract": "202701",
-    "open": 37966.0,
-    "high": 38500.0,
-    "low": 37309.0,
-    "close": 37699.0,
-    "volume": 23797,
-    "atr14_4h": 537.5,
-    "ema20_4h": 38286.5,
-    "ema50_4h": 38403.6,
-    "rvol_4h": 1.79,
-    "sl_cost_floor_pts": 241.9
+    "open": 38720.0,
+    "high": 38900.0,
+    "low": 38301.0,
+    "close": 38840.0,
+    "volume": 13430,
+    "atr14_4h": 506.0,
+    "ema20_4h": 38328.8,
+    "ema50_4h": 38392.7,
+    "rvol_4h": 1.0,
+    "sl_cost_floor_pts": 227.7
   },
   "recent_6_4h_bars": [
     {
-      "datetime": "2026-12-24 12:45",
+      "datetime": "2026-12-28 12:45",
       "session": "day",
-      "open": 38195.0,
-      "high": 38321.0,
-      "low": 38113.0,
-      "close": 38306.0,
-      "volume": 10324
+      "open": 38002.0,
+      "high": 38172.0,
+      "low": 37855.0,
+      "close": 37980.0,
+      "volume": 10879
     },
     {
-      "datetime": "2026-12-24 15:00",
+      "datetime": "2026-12-28 15:00",
       "session": "night",
-      "open": 38190.0,
-      "high": 38353.0,
-      "low": 38190.0,
-      "close": 38272.0,
-      "volume": 3769
+      "open": 38038.0,
+      "high": 38053.0,
+      "low": 37490.0,
+      "close": 37820.0,
+      "volume": 7575
     },
     {
-      "datetime": "2026-12-24 19:00",
+      "datetime": "2026-12-28 19:00",
       "session": "night",
-      "open": 38267.0,
-      "high": 38656.0,
-      "low": 38248.0,
-      "close": 38641.0,
-      "volume": 6052
+      "open": 37817.0,
+      "high": 38153.0,
+      "low": 37693.0,
+      "close": 38015.0,
+      "volume": 11276
     },
     {
-      "datetime": "2026-12-24 23:00",
+      "datetime": "2026-12-28 23:00",
       "session": "night",
-      "open": 38645.0,
-      "high": 38746.0,
-      "low": 38267.0,
-      "close": 38297.0,
-      "volume": 6975
+      "open": 38010.0,
+      "high": 38452.0,
+      "low": 37981.0,
+      "close": 38430.0,
+      "volume": 8695
     },
     {
-      "datetime": "2026-12-25 03:00",
+      "datetime": "2026-12-29 03:00",
       "session": "night",
-      "open": 38302.0,
-      "high": 38334.0,
-      "low": 37901.0,
-      "close": 37988.0,
-      "volume": 2646
+      "open": 38432.0,
+      "high": 38675.0,
+      "low": 38407.0,
+      "close": 38627.0,
+      "volume": 2648
     },
     {
-      "datetime": "2026-12-28 08:45",
+      "datetime": "2026-12-29 08:45",
       "session": "day",
-      "open": 37966.0,
-      "high": 38500.0,
-      "low": 37309.0,
-      "close": 37699.0,
-      "volume": 23797
+      "open": 38720.0,
+      "high": 38900.0,
+      "low": 38301.0,
+      "close": 38840.0,
+      "volume": 13430
     }
   ],
-  "h4_internal_trend": "BEARISH",
+  "h4_internal_trend": "BULLISH",
   "recent_4h_swing_highs": [
-    {
-      "pivot_dt": "2026-12-14 08:45",
-      "confirm_dt": "2026-12-14 19:00",
-      "price": 37829.0
-    },
     {
       "pivot_dt": "2026-12-18 03:00",
       "confirm_dt": "2026-12-18 15:00",
@@ -100,14 +95,14 @@
       "pivot_dt": "2026-12-23 08:45",
       "confirm_dt": "2026-12-23 19:00",
       "price": 39094.0
+    },
+    {
+      "pivot_dt": "2026-12-24 23:00",
+      "confirm_dt": "2026-12-28 12:45",
+      "price": 38746.0
     }
   ],
   "recent_4h_swing_lows": [
-    {
-      "pivot_dt": "2026-12-11 15:00",
-      "confirm_dt": "2026-12-12 03:00",
-      "price": 36180.0
-    },
     {
       "pivot_dt": "2026-12-16 08:45",
       "confirm_dt": "2026-12-16 19:00",
@@ -122,6 +117,11 @@
       "pivot_dt": "2026-12-23 19:00",
       "confirm_dt": "2026-12-24 08:45",
       "price": 37272.0
+    },
+    {
+      "pivot_dt": "2026-12-28 08:45",
+      "confirm_dt": "2026-12-28 19:00",
+      "price": 37309.0
     }
   ],
   "active_4h_bullish_fvgs": [
@@ -138,9 +138,23 @@
       "top": 36693.0,
       "ce": 36420.0,
       "active": true
+    },
+    {
+      "datetime": "2026-12-29 03:00",
+      "bot": 38153.0,
+      "top": 38407.0,
+      "ce": 38280.0,
+      "active": true
     }
   ],
   "active_4h_bearish_fvgs": [
+    {
+      "datetime": "2026-12-04 15:00",
+      "bot": 40864.0,
+      "top": 41170.0,
+      "ce": 41017.0,
+      "active": true
+    },
     {
       "datetime": "2026-12-07 12:45",
       "bot": 39300.0,
@@ -154,13 +168,6 @@
       "top": 39706.0,
       "ce": 39372.0,
       "active": true
-    },
-    {
-      "datetime": "2026-12-22 19:00",
-      "bot": 38568.0,
-      "top": 38775.0,
-      "ce": 38671.5,
-      "active": true
     }
   ],
   "active_4h_bullish_obs": [
@@ -168,6 +175,12 @@
       "datetime": "2026-12-16 03:00",
       "bot": 35751.0,
       "top": 36147.0,
+      "active": true
+    },
+    {
+      "datetime": "2026-12-28 15:00",
+      "bot": 37490.0,
+      "top": 38053.0,
       "active": true
     }
   ],
@@ -180,26 +193,17 @@
     }
   ],
   "m1_4h_live_signal": {
-    "status": "ACTIVE_4H_SHORT_RECLAIM_VETO_WARNING",
-    "detail": {
-      "pool": "PDH",
-      "level": 38471.0,
-      "pierce_pts": 29.0,
-      "wick_ratio": 0.673,
-      "est_entry": 37699.0,
-      "est_sl": 38580.6,
-      "est_risk_pts": 881.6,
-      "est_tp_3R": 35054.2
-    },
+    "status": "NO_ACTIVE_4H_SETUP",
+    "detail": {},
     "watch_pools": {
       "PWH": 40074.0,
       "PWL": 37272.0,
-      "PDH": 38471.0,
-      "PDL": 37272.0,
+      "PDH": 38746.0,
+      "PDL": 37309.0,
       "20D_HIGH": 42587.0,
       "20D_LOW": 34815.0,
-      "latest_4H_SWING_HIGH": 39094.0,
-      "latest_4H_SWING_LOW": 37272.0
+      "latest_4H_SWING_HIGH": 38746.0,
+      "latest_4H_SWING_LOW": 37309.0
     }
   },
   "empirical_7y_benchmark": {

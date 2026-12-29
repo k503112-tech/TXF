@@ -1,21 +1,21 @@
 {
   "instrument": "TXF (Taiwan Index Futures, 台指期近一, Front-Month Continuous Full-Session 夜盤+日盤)",
-  "generated_at_utc": "2026-12-28T01:59:32Z",
-  "generated_at_taipei": "2026-12-28 09:59:30 UTC+8",
+  "generated_at_utc": "2026-12-29T01:42:44Z",
+  "generated_at_taipei": "2026-12-29 09:42:42 UTC+8",
   "data_sources": {
     "primary_historical": {
       "provider": "FinMind API (Official TAIFEX TaiwanFuturesDaily, data_id=TX)",
       "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanFuturesDaily&data_id=TX",
-      "coverage": "2020-01-02 to 2026-12-24"
+      "coverage": "2020-01-02 to 2026-12-28"
     },
     "live_latest_session_and_verification": {
       "provider": "cnyes (鉅亨網) Charting History API",
       "url": "https://ws.api.cnyes.com/ws/api/v1/charting/history?resolution=D&symbol=TWF:TXF:FUTURES&quote=1",
       "appended_live_dates": [
-        "2026-12-28"
+        "2026-12-29"
       ],
       "has_incomplete_live_session": true,
-      "live_session_note": "Appended live/after-hours cnyes session(s) ['2026-12-28'] strictly after FinMind last settled date 2026-12-24. Treat as incomplete pre-open/night-session context only; exclude from backtesting and close-confirmed RVOL triggers."
+      "live_session_note": "Appended live/after-hours cnyes session(s) ['2026-12-29'] strictly after FinMind last settled date 2026-12-28. Treat as incomplete pre-open/night-session context only; exclude from backtesting and close-confirmed RVOL triggers."
     }
   },
   "files": {
@@ -24,11 +24,11 @@
     "summary_json": "/home/runner/work/TXF/TXF/data/data_summary.json"
   },
   "daily_stats": {
-    "row_count": 1697,
+    "row_count": 1698,
     "start_date": "2020-01-02",
-    "end_date": "2026-12-28",
-    "last_completed_day": "2026-12-24",
-    "latest_live_session_date": "2026-12-28",
+    "end_date": "2026-12-29",
+    "last_completed_day": "2026-12-28",
+    "latest_live_session_date": "2026-12-29",
     "has_incomplete_live_session": true
   },
   "weekly_stats": {
@@ -43,19 +43,19 @@
     "cnyes_live_quote": {
       "symbol": "TWF:TXF:FUTURES",
       "name": "台指期",
-      "last_price": 37701.0,
-      "day_low": 37309.0,
-      "day_high": 38746.0,
-      "prev_close": 38287.0,
-      "volume": 46481.0
+      "last_price": 38710.0,
+      "day_low": 37490.0,
+      "day_high": 38900.0,
+      "prev_close": 37983.0,
+      "volume": 46206.0
     },
     "our_latest_bar": {
-      "date": "2026-12-28",
-      "open": 38190.0,
-      "high": 38746.0,
-      "low": 37309.0,
-      "close": 37701.0,
-      "volume": 46481
+      "date": "2026-12-29",
+      "open": 38038.0,
+      "high": 38900.0,
+      "low": 37490.0,
+      "close": 38710.0,
+      "volume": 46206
     },
     "matches_cnyes_live_quote": true,
     "range_52w": {
@@ -182,29 +182,21 @@
         "week_ending": "2027-01-01",
         "our_ohlc": [
           38190.0,
-          38746.0,
+          38900.0,
           37309.0,
-          37701.0
+          38710.0
         ],
         "cnyes_ohlc": [
           38190.0,
-          38746.0,
+          38900.0,
           37309.0,
-          37698.0
+          38710.0
         ],
-        "exact_ohlc_match": false
+        "exact_ohlc_match": true
       }
     ]
   },
   "latest_10_daily_bars": [
-    {
-      "date": "2026-12-14",
-      "open": 36659.0,
-      "high": 37829.0,
-      "low": 36180.0,
-      "close": 37104.0,
-      "volume": 161209
-    },
     {
       "date": "2026-12-15",
       "open": 37300.0,
@@ -274,8 +266,16 @@
       "open": 38190.0,
       "high": 38746.0,
       "low": 37309.0,
-      "close": 37701.0,
-      "volume": 46481
+      "close": 37983.0,
+      "volume": 77627
+    },
+    {
+      "date": "2026-12-29",
+      "open": 38038.0,
+      "high": 38900.0,
+      "low": 37490.0,
+      "close": 38710.0,
+      "volume": 46206
     }
   ],
   "latest_8_weekly_bars": [
@@ -338,10 +338,10 @@
     {
       "date": "2027-01-01",
       "open": 38190.0,
-      "high": 38746.0,
+      "high": 38900.0,
       "low": 37309.0,
-      "close": 37701.0,
-      "volume": 46481
+      "close": 38710.0,
+      "volume": 123833
     }
   ]
 }

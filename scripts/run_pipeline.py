@@ -220,6 +220,8 @@ def call_gemini(
     if enable_search:
         config_kwargs["tools"] = [{"google_search": {}}]
 
+    import time
+
     candidates = []
     for m in [model_name, "gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3.0-flash", "gemini-2.5-flash"]:
         if m and m not in candidates:
@@ -227,36 +229,53 @@ def call_gemini(
 
     last_err: Exception | None = None
     for cand in candidates:
-        try:
-            print(f"  -> Calling Gemini model: {cand} (search={enable_search})")
-            response = client.models.generate_content(
-                model=cand,
-                contents=contents,
-                config=types.GenerateContentConfig(**config_kwargs),
-            )
-            return (response.text or "").strip()
-        except Exception as exc:
-            err_s = str(exc)
-            last_err = exc
-            if "404" in err_s or "NOT_FOUND" in err_s or "no longer available" in err_s:
-                print(f"  [!] Model {cand} unavailable ({err_s[:160]}), trying next fallback...")
-                continue
-            raise
-
-    # Last-resort dynamic discovery via models.list() if all hardcoded candidates returned 404
-    try:
-        for mdl in client.models.list():
-            mname = getattr(mdl, "name", "") or ""
-            short = mname.replace("models/", "")
-            actions = getattr(mdl, "supported_actions", None) or []
-            if "gemini" in short.lower() and "flash" in short.lower() and ("generateContent" in actions or not actions):
-                print(f"  -> Trying discovered Gemini model: {short}")
+        for attempt in range(3):
+            try:
+                print(f"  -> Calling Gemini model: {cand} (search={enable_search}, attempt={attempt + 1}/3)")
                 response = client.models.generate_content(
-                    model=short,
+                    model=cand,
                     contents=contents,
                     config=types.GenerateContentConfig(**config_kwargs),
                 )
                 return (response.text or "").strip()
+            except Exception as exc:
+                err_s = str(exc)
+                last_err = exc
+                if "404" in err_s or "NOT_FOUND" in err_s or "no longer available" in err_s:
+                    print(f"  [!] Model {cand} unavailable ({err_s[:140]}), switching to next fallback...")
+                    break
+                if any(tok in err_s for tok in ("503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED", "500", "INTERNAL", "high demand")):
+                    wait_s = 6 * (2 ** attempt)
+                    if attempt < 2:
+                        print(f"  [!] Transient API error on {cand} ({err_s[:120]}), retrying in {wait_s}s...")
+                        time.sleep(wait_s)
+                        continue
+                    print(f"  [!] Model {cand} still overloaded after 3 attempts, trying next fallback...")
+                    break
+                raise
+
+    # Last-resort dynamic discovery via models.list() if all hardcoded candidates failed
+    try:
+        tried = set(candidates)
+        for mdl in client.models.list():
+            mname = getattr(mdl, "name", "") or ""
+            short = mname.replace("models/", "")
+            if short in tried:
+                continue
+            actions = getattr(mdl, "supported_actions", None) or []
+            if "gemini" in short.lower() and "flash" in short.lower() and ("generateContent" in actions or not actions):
+                try:
+                    print(f"  -> Trying discovered Gemini model: {short}")
+                    response = client.models.generate_content(
+                        model=short,
+                        contents=contents,
+                        config=types.GenerateContentConfig(**config_kwargs),
+                    )
+                    return (response.text or "").strip()
+                except Exception as exc:
+                    last_err = exc
+                    print(f"  [!] Discovered model {short} failed ({str(exc)[:120]}), continuing...")
+                    continue
     except Exception:
         pass
 

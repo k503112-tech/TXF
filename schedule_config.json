@@ -9,9 +9,10 @@
   ],
   "cadence": {
     "daily_mon_fri": {
-      "schedule_local": "Mon-Fri 06:00 Asia/Taipei (UTC+8)",
-      "cron_utc": "0 22 * * 0-4",
-      "description": "週一～週五早上 06:00（台灣時間）：更新日/週/4H 數據與三週期圖表，沿用本週鎖定主力 SOP（日K S2/S3）與 4H 輔助模組（M1_4H 3.0R, <=0.25R）執行 Agent 4 看圖與 Agent 5 裁判。",
+      "schedule_local": "Mon-Fri 05:17 + 06:43 Backup Asia/Taipei (UTC+8)",
+      "cron_utc_primary": "17 21 * * 0-4",
+      "cron_utc_backup": "43 22 * * 0-4",
+      "description": "週一～週五早上 05:17（離峰主排程）＋ 06:43（防漏備援，若當日報告已存在自動跳過）：更新日/週/4H 數據與三週期圖表，沿用本週鎖定主力 SOP（日K S2/S3）與 4H 輔助模組（M1_4H 3.0R, <=0.25R）執行 Regime Router、Agent 4 看圖與 Agent 5 裁判。",
       "agents": [
         "Agent 1 (行情與日/週/4H 圖表官)",
         "Agent 4 (看圖實戰分析師)",
@@ -23,8 +24,9 @@
       ]
     },
     "weekly_once": {
-      "schedule_local": "Saturday 06:00 Asia/Taipei (UTC+8)",
-      "cron_utc": "0 22 * * 5",
+      "schedule_local": "Saturday 05:23 + 06:47 Backup Asia/Taipei (UTC+8)",
+      "cron_utc_primary": "23 21 * * 5",
+      "cron_utc_backup": "47 22 * * 5",
       "description": "每週六早上 06:00：追蹤 @LunTrading 與 @InnerCircleTrader 高週期 SMC 更新，重跑 7 年 IS/OOS 量化回測校準下週 SOP。",
       "agents": [
         "Agent 1 (行情與日/週/4H 圖表官)",

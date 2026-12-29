@@ -563,9 +563,9 @@ def publish_reports_and_readme(mode: str, dry_run: bool) -> None:
 
     readme = f"""# 台指期（TXF）5-Agent SMC 自動化分析儀表板
 
-> **自動排程（台灣時間 UTC+8）**
-> - **週一～週五 06:00**：Daily Mode（`Agent 1 [日/週/4H] → Regime Router → Agent 4 → Agent 5`，沿用本週鎖定 SOP）
-> - **每週六 06:00**：Weekly Calibration Mode（`Agent 1 + Agent 2 [@LunTrading & @InnerCircleTrader] → Agent 3 7年回測 → Regime Router → Agent 4 → Agent 5`）
+> **自動排程（台灣時間 UTC+8｜離峰防塞車＋雙保險防漏跑）**
+> - **週一～週五 05:17（備援 06:43）**：Daily Mode（`Agent 1 [日/週/4H] → Regime Router → Agent 4 → Agent 5`，沿用本週鎖定 SOP）
+> - **每週六 05:23（備援 06:47）**：Weekly Calibration Mode（`Agent 1 + Agent 2 [@LunTrading & @InnerCircleTrader] → Agent 3 7年回測 → Regime Router → Agent 4 → Agent 5`）
 
 {regime_block}
 

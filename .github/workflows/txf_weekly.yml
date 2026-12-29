@@ -1,9 +1,12 @@
-name: TXF SMC Weekly Calibration (Sat 06:00 UTC+8)
+name: TXF SMC Weekly Calibration (Sat 05:23 + 06:47 Backup UTC+8)
 
 on:
   schedule:
-    # Saturday 06:00 Asia/Taipei (UTC+8) = Friday 22:00 UTC
-    - cron: '0 22 * * 5'
+    # Primary off-peak slot: Saturday 05:23 Asia/Taipei (UTC+8) = Friday 21:23 UTC
+    - cron: '23 21 * * 5'
+    # Safety-net backup slot: Saturday 06:47 Asia/Taipei (UTC+8) = Friday 22:47 UTC
+    # Automatically skipped if today's weekly calibration report already exists.
+    - cron: '47 22 * * 5'
   workflow_dispatch:
     inputs:
       dry_run_no_llm:
@@ -25,16 +28,32 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check idempotency for scheduled backup run
+        id: guard
+        run: |
+          TODAY=$(TZ=Asia/Taipei date +%Y-%m-%d)
+          echo "today=${TODAY}" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "reports/weekly/${TODAY}.md" ]; then
+            echo "Weekly report reports/weekly/${TODAY}.md already exists. Skipping duplicate backup run."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Proceeding with weekly calibration for ${TODAY}."
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Set up Python 3.12
+        if: steps.guard.outputs.skip != 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
           cache: 'pip'
 
       - name: Install dependencies
+        if: steps.guard.outputs.skip != 'true'
         run: pip install -r requirements.txt
 
-      - name: "Run Weekly Calibration Pipeline (Agent 1+2 -> Agent 3 -> Agent 4 -> Agent 5)"
+      - name: "Run Weekly Calibration Pipeline (Agent 1+2 -> Agent 3 -> Regime Router -> Agent 4 -> Agent 5)"
+        if: steps.guard.outputs.skip != 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
@@ -46,6 +65,7 @@ jobs:
           fi
 
       - name: Commit & push weekly calibration, backtest, and charts
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "txf-smc-bot"
           git config user.email "txf-smc-bot@users.noreply.github.com"
@@ -54,6 +74,6 @@ jobs:
             echo "No changes to commit."
           else
             TODAY=$(TZ=Asia/Taipei date +%Y-%m-%d)
-            git commit -m "chore(weekly): TXF SMC 7Y calibration & SOP update ${TODAY} 06:00 UTC+8 [skip ci]"
+            git commit -m "chore(weekly): TXF SMC 7Y calibration & SOP update ${TODAY} UTC+8 [skip ci]"
             git push
           fi

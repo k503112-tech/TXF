@@ -1,7 +1,7 @@
 {
   "instrument": "TXF (Taiwan Index Futures, 台指期近一, Front-Month Continuous Full-Session 夜盤+日盤)",
-  "generated_at_utc": "2026-12-30T01:16:36Z",
-  "generated_at_taipei": "2026-12-30 09:16:36 UTC+8",
+  "generated_at_utc": "2026-12-31T01:45:00Z",
+  "generated_at_taipei": "2026-12-31 09:45:00 UTC+8",
   "mode": "incremental",
   "timezone": "Asia/Taipei (UTC+8)",
   "taifex_session_hours": {
@@ -72,15 +72,15 @@
     "4h": {
       "file": "/home/runner/work/TXF/TXF/data/txf_4h.csv",
       "tradingview_interval": "240",
-      "row_count": 10147,
+      "row_count": 10153,
       "start_datetime": "2020-01-02 08:45:00",
-      "end_datetime": "2026-12-30 08:45:00",
+      "end_datetime": "2026-12-31 08:45:00",
       "ohlc_invariants_pass": true,
       "volume_positive_pass": true,
       "strictly_sorted_unique_pass": true,
       "session_bar_counts": {
-        "day": 3394,
-        "night": 6753
+        "day": 3396,
+        "night": 6757
       },
       "unique_hhmm_slots": [
         "03:00",
@@ -110,11 +110,11 @@
       },
       "daily_csv_verification": {
         "timeframe": "4h",
-        "daily_csv_total_days": 1699,
-        "overlapping_trading_days": 1699,
+        "daily_csv_total_days": 1700,
+        "overlapping_trading_days": 1700,
         "missing_trading_days_count": 0,
         "missing_trading_days_sample": [],
-        "exact_open_high_low_match_days": 1682,
+        "exact_open_high_low_match_days": 1683,
         "exact_open_high_low_match_pct": 99.0,
         "median_abs_diff_pts": {
           "open": 0.0,
@@ -126,9 +126,9 @@
           "open": 1.19,
           "high": 0.33,
           "low": 0.59,
-          "close": 4.77
+          "close": 4.83
         },
-        "close_within_5pts_pct": 81.87,
+        "close_within_5pts_pct": 81.82,
         "median_volume_ratio_intraday_vs_daily": 0.9978,
         "note": "txf_daily.csv uses official TAIFEX daily settlement_price as close (which may differ by a few points from the 13:45 last traded close on volatile days and by rollover basis on expiry days), whereas Open/High/Low reflect actual traded prices.",
         "top_5_close_diffs": [
@@ -137,6 +137,15 @@
             "intraday_close": 39786.0,
             "daily_settlement": 39652.0,
             "abs_diff": 134.0,
+            "o_diff": 0.0,
+            "h_diff": 0.0,
+            "l_diff": 0.0
+          },
+          {
+            "date": "2026-12-31",
+            "intraday_close": 38867.0,
+            "daily_settlement": 38740.0,
+            "abs_diff": 127.0,
             "o_diff": 0.0,
             "h_diff": 0.0,
             "l_diff": 0.0
@@ -164,15 +173,6 @@
             "intraday_close": 40885.0,
             "daily_settlement": 40781.0,
             "abs_diff": 104.0,
-            "o_diff": 0.0,
-            "h_diff": 0.0,
-            "l_diff": 0.0
-          },
-          {
-            "date": "2026-07-24",
-            "intraday_close": 43905.0,
-            "daily_settlement": 43814.0,
-            "abs_diff": 91.0,
             "o_diff": 0.0,
             "h_diff": 0.0,
             "l_diff": 0.0

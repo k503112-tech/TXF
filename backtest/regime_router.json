@@ -1,13 +1,13 @@
 {
-  "generated_at_taipei": "2026-12-31 09:45:02 UTC+8",
-  "as_of_completed_daily": "2026-12-30",
+  "generated_at_taipei": "2027-01-01 09:55:54 UTC+8",
+  "as_of_completed_daily": "2026-12-31",
   "as_of_completed_weekly": "2026-12-25",
   "inputs": {
     "w_bias": -1,
-    "atr_pct_of_close": 4.45,
-    "atr_pct_7y_percentile": 97.65,
-    "w_pos_completed_close": 0.3307,
-    "kaufman_er_20": 0.128
+    "atr_pct_of_close": 4.38,
+    "atr_pct_7y_percentile": 97.47,
+    "w_pos_completed_close": 0.3116,
+    "kaufman_er_20": 0.123
   },
   "routing": {
     "regime_id": "R4_BEAR_DEFENSIVE_OOD",
@@ -15,11 +15,11 @@
     "dimensions": {
       "trend": "週空頭 (BEAR)",
       "volatility_code": "EXTREME_OOD_VOL",
-      "volatility_label": "極端高波動 OOD (4.45%, 第 97.7 百分位)",
+      "volatility_label": "極端高波動 OOD (4.38%, 第 97.5 百分位)",
       "zone_code": "DEEP_DISCOUNT",
-      "zone_label": "深度折價區 (W_pos=0.331)",
+      "zone_label": "深度折價區 (W_pos=0.312)",
       "efficiency_code": "CHOP_BOX",
-      "efficiency_label": "箱型震盪 (ER_20=0.128 < 0.25)"
+      "efficiency_label": "箱型震盪 (ER_20=0.123 < 0.25)"
     },
     "recommended_primary_strategy": "Daily S3 (多日 CISD) 優先 ＞ 嚴格空間鎖定之 Daily S2（4H 僅觀察）",
     "strategy_weights_r": {

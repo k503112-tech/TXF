@@ -1,21 +1,21 @@
 {
   "instrument": "TXF (Taiwan Index Futures, 台指期近一, Front-Month Continuous Full-Session 夜盤+日盤)",
-  "generated_at_utc": "2026-12-31T01:45:00Z",
-  "generated_at_taipei": "2026-12-31 09:44:58 UTC+8",
+  "generated_at_utc": "2027-01-01T01:55:51Z",
+  "generated_at_taipei": "2027-01-01 09:55:49 UTC+8",
   "data_sources": {
     "primary_historical": {
       "provider": "FinMind API (Official TAIFEX TaiwanFuturesDaily, data_id=TX)",
       "url": "https://api.finmindtrade.com/api/v4/data?dataset=TaiwanFuturesDaily&data_id=TX",
-      "coverage": "2020-01-02 to 2026-12-30"
+      "coverage": "2020-01-02 to 2026-12-31"
     },
     "live_latest_session_and_verification": {
       "provider": "cnyes (鉅亨網) Charting History API",
       "url": "https://ws.api.cnyes.com/ws/api/v1/charting/history?resolution=D&symbol=TWF:TXF:FUTURES&quote=1",
       "appended_live_dates": [
-        "2026-12-31"
+        "2027-01-04"
       ],
       "has_incomplete_live_session": true,
-      "live_session_note": "Appended live/after-hours cnyes session(s) ['2026-12-31'] strictly after FinMind last settled date 2026-12-30. Treat as incomplete pre-open/night-session context only; exclude from backtesting and close-confirmed RVOL triggers."
+      "live_session_note": "Appended live/after-hours cnyes session(s) ['2027-01-04'] strictly after FinMind last settled date 2026-12-31. Treat as incomplete pre-open/night-session context only; exclude from backtesting and close-confirmed RVOL triggers."
     }
   },
   "files": {
@@ -24,18 +24,18 @@
     "summary_json": "/home/runner/work/TXF/TXF/data/data_summary.json"
   },
   "daily_stats": {
-    "row_count": 1700,
+    "row_count": 1701,
     "start_date": "2020-01-02",
-    "end_date": "2026-12-31",
-    "last_completed_day": "2026-12-30",
-    "latest_live_session_date": "2026-12-31",
+    "end_date": "2027-01-04",
+    "last_completed_day": "2026-12-31",
+    "latest_live_session_date": "2027-01-04",
     "has_incomplete_live_session": true
   },
   "weekly_stats": {
-    "row_count": 361,
+    "row_count": 362,
     "convention": "W-FRI (Mon-Fri trading weeks anchored to Friday week-ending date)",
     "start_date": "2020-01-03",
-    "end_date": "2027-01-01",
+    "end_date": "2027-01-08",
     "last_completed_week": "2026-12-25",
     "has_in_progress_week": true
   },
@@ -43,45 +43,29 @@
     "cnyes_live_quote": {
       "symbol": "TWF:TXF:FUTURES",
       "name": "台指期",
-      "last_price": 38740.0,
-      "day_low": 38215.0,
-      "day_high": 39358.0,
-      "prev_close": 39190.0,
-      "volume": 41681.0
+      "last_price": 38366.0,
+      "day_low": 38065.0,
+      "day_high": 39041.0,
+      "prev_close": 38875.0,
+      "volume": 25859.0
     },
     "our_latest_bar": {
-      "date": "2026-12-31",
-      "open": 39178.0,
-      "high": 39358.0,
-      "low": 38215.0,
-      "close": 38740.0,
-      "volume": 41681
+      "date": "2027-01-04",
+      "open": 38780.0,
+      "high": 39041.0,
+      "low": 38065.0,
+      "close": 38366.0,
+      "volume": 25859
     },
     "matches_cnyes_live_quote": true,
     "range_52w": {
-      "low": 28782.0,
-      "low_date": "2025-12-31",
+      "low": 29463.0,
+      "low_date": "2026-01-05",
       "high": 50265.0,
       "high_date": "2026-10-07"
     },
     "cnyes_overlap_daily_ohl_exact_match": "238/242",
     "cnyes_weekly_last_8_alignment": [
-      {
-        "week_ending": "2026-11-13",
-        "our_ohlc": [
-          39742.0,
-          44911.0,
-          39129.0,
-          43839.0
-        ],
-        "cnyes_ohlc": [
-          41240.0,
-          44911.0,
-          40715.0,
-          43839.0
-        ],
-        "exact_ohlc_match": false
-      },
       {
         "week_ending": "2026-11-20",
         "our_ohlc": [
@@ -184,27 +168,35 @@
           38190.0,
           39358.0,
           37309.0,
-          38740.0
+          38875.0
         ],
         "cnyes_ohlc": [
           38190.0,
-          39358.0,
+          39329.0,
           37309.0,
-          38740.0
+          39190.0
+        ],
+        "exact_ohlc_match": false
+      },
+      {
+        "week_ending": "2027-01-08",
+        "our_ohlc": [
+          38780.0,
+          39041.0,
+          38065.0,
+          38366.0
+        ],
+        "cnyes_ohlc": [
+          38780.0,
+          39041.0,
+          38065.0,
+          38366.0
         ],
         "exact_ohlc_match": true
       }
     ]
   },
   "latest_10_daily_bars": [
-    {
-      "date": "2026-12-17",
-      "open": 36896.0,
-      "high": 38575.0,
-      "low": 36779.0,
-      "close": 38537.0,
-      "volume": 101504
-    },
     {
       "date": "2026-12-18",
       "open": 38535.0,
@@ -274,19 +266,19 @@
       "open": 39178.0,
       "high": 39358.0,
       "low": 38215.0,
-      "close": 38740.0,
-      "volume": 41681
+      "close": 38875.0,
+      "volume": 66892
+    },
+    {
+      "date": "2027-01-04",
+      "open": 38780.0,
+      "high": 39041.0,
+      "low": 38065.0,
+      "close": 38366.0,
+      "volume": 25859
     }
   ],
   "latest_8_weekly_bars": [
-    {
-      "date": "2026-11-13",
-      "open": 39742.0,
-      "high": 44911.0,
-      "low": 39129.0,
-      "close": 43839.0,
-      "volume": 752989
-    },
     {
       "date": "2026-11-20",
       "open": 43921.0,
@@ -340,8 +332,16 @@
       "open": 38190.0,
       "high": 39358.0,
       "low": 37309.0,
-      "close": 38740.0,
-      "volume": 267158
+      "close": 38875.0,
+      "volume": 292369
+    },
+    {
+      "date": "2027-01-08",
+      "open": 38780.0,
+      "high": 39041.0,
+      "low": 38065.0,
+      "close": 38366.0,
+      "volume": 25859
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at_taipei": "2026-12-31 09:45:05 UTC+8",
+  "generated_at_taipei": "2027-01-01 09:55:59 UTC+8",
   "winning_strategy": "S2_ICT_TurtleSoup_Sweep",
   "runner_up_strategy": "S3_TTrades_WeeklyDaily_CISD",
   "strategy_direction_forensics": {
@@ -90,14 +90,14 @@
   },
   "geometry_and_regime_check": {
     "w_bias": -1,
-    "w_pos_completed_close": 0.3307,
-    "atr14_pts": 1745.7,
-    "atr_pct_of_close": 4.45,
-    "atr_pct_7y_percentile": 97.65,
+    "w_pos_completed_close": 0.3116,
+    "atr14_pts": 1702.6,
+    "atr_pct_of_close": 4.38,
+    "atr_pct_7y_percentile": 97.47,
     "is_extreme_vol_ood": true,
-    "r_min_pts": 872.9,
+    "r_min_pts": 851.3,
     "nearest_opposing_weekly_bull_fvg_top": 37042.0,
-    "min_short_entry_for_clean_2R_above_weekly_fvg": 38787.8,
+    "min_short_entry_for_clean_2R_above_weekly_fvg": 38744.6,
     "formula_max_1R_pts": "(Entry - 37042.0) / 2"
   }
 }
